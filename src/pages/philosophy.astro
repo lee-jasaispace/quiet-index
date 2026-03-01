@@ -1,0 +1,75 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Philosophy — The Quiet Index">
+  <div class="simple-page">
+    <h1>Philosophy</h1>
+
+    <div class="section">
+      <h2>On the Index</h2>
+      <p>
+        An index is not neutral. Every act of indexing is an act of
+        interpretation— of determining what matters, what connects, what
+        deserves preservation. The Quiet Index acknowledges this subjectivity
+        while striving for precision.
+      </p>
+    </div>
+
+    <div class="section">
+      <h2>On Process</h2>
+      <p>
+        The artifact is less interesting than the conditions of its emergence.
+        What questions were asked? What constraints shaped the inquiry? What was
+        deliberately left out? These margins contain the real work.
+      </p>
+    </div>
+
+    <div class="section">
+      <h2>On Silence</h2>
+      <p>
+        Not everything needs to be said. The gaps between entries are as
+        meaningful as the entries themselves. Silence is not absence—it is the
+        space where meaning accumulates.
+      </p>
+    </div>
+
+    <div class="section">
+      <h2>On Adjacency</h2>
+      <p>
+        A seminar can sit beside an essay, which can sit beside a curatorial
+        note. The Index resists hierarchy. It insists on adjacency as a
+        methodology— allowing unlike things to speak to each other.
+      </p>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .simple-page {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 72px 48px 96px;
+  }
+  h1 {
+    font-family: var(--serif-display);
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 400;
+    margin-bottom: 48px;
+    letter-spacing: -0.01em;
+  }
+  .section {
+    margin-bottom: 48px;
+  }
+  h2 {
+    font-family: var(--serif-display);
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--ink-light);
+    margin-bottom: 16px;
+  }
+  p {
+    font-size: 1.05rem;
+    line-height: 1.85;
+  }
+</style>

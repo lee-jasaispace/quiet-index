@@ -1,0 +1,201 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+
+const allEntries = await getCollection("entries");
+
+// Sort by date descending
+const sorted = allEntries.sort(
+  (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime(),
+);
+
+// Group by year
+const grouped = sorted.reduce(
+  (acc, entry) => {
+    const year = new Date(entry.data.date).getFullYear();
+    if (!acc[year]) acc[year] = [];
+    acc[year].push(entry);
+    return acc;
+  },
+  {} as Record<number, typeof sorted>,
+);
+
+const years = Object.keys(grouped)
+  .map(Number)
+  .sort((a, b) => b - a);
+
+const monthNames = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+---
+
+<BaseLayout title="Archive — The Quiet Index">
+  <div class="filter-bar">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="Seminars">Seminars</button>
+    <button class="filter-btn" data-filter="Curatorial">Curatorial</button>
+    <button class="filter-btn" data-filter="Philosophy">Philosophy</button>
+  </div>
+
+  <div class="archive-body">
+    {
+      years.map((year) => (
+        <div class="year-group" data-year={year}>
+          <div class="year-label">{year}</div>
+          <div class="year-entries">
+            {grouped[year].map((entry) => (
+              <a
+                href={`/${entry.slug}`}
+                class="entry-row"
+                data-type={entry.data.type}
+              >
+                <div class="entry-left">
+                  <div class="entry-title">{entry.data.title}</div>
+                  <div class="entry-type">{entry.data.type}</div>
+                </div>
+                <div class="entry-date">
+                  {monthNames[new Date(entry.data.date).getMonth()]}
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</BaseLayout>
+
+<style>
+  .filter-bar {
+    display: flex;
+    border-bottom: 1px solid var(--rule);
+    padding: 0 48px;
+    margin-top: 80px;
+  }
+
+  .filter-btn {
+    font-family: var(--sans);
+    font-size: 0.82rem;
+    color: var(--ink-light);
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 16px 24px 14px;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+    margin-bottom: -1px;
+    transition: color 0.2s;
+  }
+  .filter-btn:first-child {
+    padding-left: 0;
+  }
+  .filter-btn.active {
+    color: var(--ink);
+    border-bottom-color: var(--ink);
+    font-weight: 500;
+  }
+  .filter-btn:hover {
+    color: var(--ink);
+  }
+
+  .archive-body {
+    padding: 0 48px 96px;
+  }
+
+  .year-group {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+  }
+
+  .year-label {
+    font-family: var(--sans);
+    font-size: 0.82rem;
+    color: var(--ink-faint);
+    letter-spacing: 0.04em;
+    padding-top: 48px;
+    position: sticky;
+    top: 96px;
+    align-self: start;
+  }
+
+  .year-entries {
+    border-left: 1px solid var(--rule);
+    padding-left: 48px;
+  }
+
+  .entry-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--rule);
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+  }
+  .entry-row:hover .entry-title {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .entry-title {
+    font-family: var(--serif-display);
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+  .entry-type {
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    color: var(--ink-faint);
+    letter-spacing: 0.06em;
+  }
+  .entry-date {
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    color: var(--ink-faint);
+    white-space: nowrap;
+    margin-left: 32px;
+    letter-spacing: 0.04em;
+  }
+</style>
+
+<script>
+  document.querySelectorAll(".filter-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document
+        .querySelectorAll(".filter-btn")
+        .forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      const filter = btn.getAttribute("data-filter");
+
+      document.querySelectorAll(".entry-row").forEach((row) => {
+        const type = row.getAttribute("data-type");
+        (row as HTMLElement).style.display =
+          filter === "all" || type === filter ? "" : "none";
+      });
+
+      document.querySelectorAll(".year-group").forEach((group) => {
+        const rows = group.querySelectorAll(".entry-row");
+        const anyVisible = Array.from(rows).some(
+          (r) => (r as HTMLElement).style.display !== "none",
+        );
+        (group as HTMLElement).style.display = anyVisible ? "" : "none";
+      });
+    });
+  });
+</script>

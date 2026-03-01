@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="225">
+    <rect width="300" height="225" fill="#ebe9e1" />
+    <g fill="#a0a098" opacity="0.6">
+        <circle cx="40" cy="40" r="1.5" />
+        <circle cx="80" cy="40" r="1.5" />
+        <circle cx="120" cy="40" r="1.5" />
+        <circle cx="160" cy="40" r="1.5" />
+        <circle cx="200" cy="40" r="1.5" />
+        <circle cx="240" cy="40" r="1.5" />
+        <circle cx="40" cy="80" r="1.5" />
+        <circle cx="80" cy="80" r="1.5" />
+        <circle cx="120" cy="80" r="1.5" />
+        <circle cx="160" cy="80" r="1.5" />
+        <circle cx="200" cy="80" r="1.5" />
+        <circle cx="240" cy="80" r="1.5" />
+        <circle cx="40" cy="120" r="1.5" />
+        <circle cx="80" cy="120" r="1.5" />
+        <circle cx="120" cy="120" r="1.5" />
+        <circle cx="160" cy="120" r="1.5" />
+        <circle cx="200" cy="120" r="1.5" />
+        <circle cx="240" cy="120" r="1.5" />
+        <circle cx="40" cy="160" r="1.5" />
+        <circle cx="80" cy="160" r="1.5" />
+        <circle cx="120" cy="160" r="1.5" />
+        <circle cx="160" cy="160" r="1.5" />
+        <circle cx="200" cy="160" r="1.5" />
+        <circle cx="240" cy="160" r="1.5" />
+    </g>
+    <line x1="30" y1="30" x2="270" y2="200" stroke="#888880" stroke-width="0.8" opacity="0.5" />
+</svg>

@@ -1,0 +1,80 @@
+---
+const navLinks = [
+  { href: "/archive", label: "Archive" },
+  { href: "/about", label: "About" },
+  { href: "/philosophy", label: "Philosophy" },
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<nav id="main-nav">
+  <a href="/" class="nav-brand">The Quiet Index</a>
+  <ul class="nav-links">
+    {
+      navLinks.map((link) => (
+        <li>
+          <a
+            href={link.href}
+            class={currentPath.startsWith(link.href) ? "active" : ""}
+          >
+            {link.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 48px;
+    background: var(--bg);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s;
+  }
+  nav.scrolled {
+    border-bottom-color: var(--rule);
+  }
+  .nav-brand {
+    font-family: var(--serif-display);
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+  }
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: var(--sans);
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    transition: color 0.2s;
+  }
+  .nav-links a:hover,
+  .nav-links a.active {
+    color: var(--ink);
+  }
+</style>
+
+<script>
+  window.addEventListener("scroll", () => {
+    document
+      .getElementById("main-nav")
+      ?.classList.toggle("scrolled", window.scrollY > 10);
+  });
+</script>

@@ -1,17 +1,219 @@
 ---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
 
+const allEntries = await getCollection("entries");
+const featured = allEntries.find((e) => e.data.featured);
+const recent = allEntries
+  .sort(
+    (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime(),
+  )
+  .filter((e) => !e.data.featured)[0];
+
+const totalEntries = allEntries.length;
+
+const lastUpdated = allEntries.sort(
+  (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime(),
+)[0];
+
+const monthNames = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+
+function formatDate(d: Date) {
+  return `${monthNames[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+}
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout title="The Quiet Index">
+  <div class="home-grid">
+    <!-- Left: Living Margin -->
+    <div class="living-margin">
+      <div class="margin-scroll">
+        <div class="margin-image img-1"></div>
+        <div class="margin-image img-2"></div>
+        <div class="margin-image img-3"></div>
+        <div class="margin-image img-4"></div>
+        <!-- Duplicates for seamless loop -->
+        <div class="margin-image img-1"></div>
+        <div class="margin-image img-2"></div>
+        <div class="margin-image img-3"></div>
+        <div class="margin-image img-4"></div>
+      </div>
+    </div>
+
+    <!-- Center: Manifesto -->
+    <div class="manifesto">
+      <h1>The Quiet Index</h1>
+      <div class="manifesto-body">
+        <p>
+          An archive of deliberate encounters—seminars, curatorial projects, and
+          philosophical fragments assembled without hierarchy. This is not a
+          portfolio. It is a margin where process becomes visible.
+        </p>
+        <p>
+          Each entry documents the conditions of its making: the questions that
+          preceded form, the constraints that shaped inquiry, the pauses that
+          allowed for precision. Here, work is indexed by attention, not
+          achievement.
+        </p>
+        <p>
+          The Index resists categorization. It embraces adjacency. A seminar on
+          material ethics sits beside a curatorial meditation on absence.
+          Philosophy bleeds into practice. The living margin scrolls, endlessly.
+        </p>
+        <p><em>What you make is less interesting than how you think.</em></p>
+      </div>
+      <a href="/archive" class="enter-btn">Enter the Index</a>
+    </div>
+
+    <!-- Right: Context Panel -->
+    <div class="context-panel">
+      {
+        featured && (
+          <div class="context-card">
+            <div class="context-label">Featured</div>
+            <a href={`/${featured.slug}`} class="context-title">
+              {featured.data.title}
+            </a>
+            {featured.data.excerpt && (
+              <p class="context-excerpt">{featured.data.excerpt}</p>
+            )}
+            <div class="context-meta">
+              {featured.data.type} · {formatDate(new Date(featured.data.date))}
+            </div>
+          </div>
+        )
+      }
+
+      <hr class="context-divider" />
+
+      {
+        recent && (
+          <div class="context-card">
+            <div class="context-label">Recent Entry</div>
+            <a href={`/${recent.slug}`} class="context-title">
+              {recent.data.title}
+            </a>
+            <div class="context-meta">
+              {formatDate(new Date(recent.data.date))}
+            </div>
+          </div>
+        )
+      }
+
+      <hr class="context-divider" />
+
+      <div class="context-stats">
+        Last updated: {formatDate(new Date(lastUpdated.data.date))}<br />
+        {totalEntries}
+        {totalEntries === 1 ? "entry" : "entries"} indexed
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .home-grid {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr) 320px;
+    min-height: 100vh;
+    padding-top: 80px;
+  }
+
+  .manifesto {
+    padding: 88px 64px 64px;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .manifesto-body {
+    max-width: 560px;
+  }
+
+  .enter-btn {
+    display: inline-block;
+    margin-top: 32px;
+    padding: 12px 24px;
+    font-family: var(--sans);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--bg);
+    background: var(--ink);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    /* transition: background 0.2s; */
+  }
+  .enter-btn:hover {
+    background: darken(var(--ink), 5%);
+    text-decoration: none;
+  }
+
+  /* ── Living Margin ── */
+  .living-margin {
+    border-right: 1px solid var(--rule);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .margin-scroll {
+    display: flex;
+    flex-direction: column;
+    animation: scrollUp 28s linear infinite;
+  }
+  .margin-scroll:hover {
+    animation-play-state: paused;
+  }
+
+  @keyframes scrollUp {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(-50%);
+    }
+  }
+
+  .margin-image {
+    width: 100%;
+    aspect-ratio: 4/3;
+    border-bottom: 1px solid var(--rule);
+    background: var(--bg-warm);
+  }
+
+  /* SVG-style placeholder patterns for each image slot */
+  /* .img-1 { background: var(--bg-warm) url("data:image/svg+xml,%3Csvg xmlns */
+  .img-1 {
+    background: url("/images/margin-1.svg") center/cover;
+  }
+  .img-2 {
+    background: url("/images/margin-2.svg") center/cover;
+  }
+  .img-3 {
+    background: url("/images/margin-3.svg") center/cover;
+  }
+  .img-4 {
+    background: url("/images/margin-4.svg") center/cover;
+  }
+  .context-panel {
+    border-left: 1px solid var(--rule);
+    padding: 88px 40px 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    min-width: 0;
+  }
+</style>
