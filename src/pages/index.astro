@@ -144,22 +144,26 @@ function formatDate(d: Date) {
 
   .enter-btn {
     display: inline-block;
-    margin-top: 32px;
-    padding: 12px 24px;
+    margin-top: 48px;
+    padding: 14px 32px;
     font-family: var(--sans);
-    font-size: 0.875rem;
-    font-weight: 600;
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--bg);
-    background: var(--ink);
-    border: none;
+    text-decoration: none;
+    color: var(--ink);
+    background: transparent;
+    border: 1 px solid;
     border-radius: 4px;
     cursor: pointer;
-    /* transition: background 0.2s; */
+    transition:
+      background 0.2s,
+      color 0.2s;
   }
   .enter-btn:hover {
-    background: darken(var(--ink), 5%);
-    text-decoration: none;
+    background: var(--ink);
+    color: var(--bg);
   }
 
   /* ── Living Margin ── */
