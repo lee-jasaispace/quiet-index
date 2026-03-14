@@ -3,7 +3,11 @@
 ---
 
 <!doctype html>
-<html lang="en">
+<html
+  lang="en"
+  data-supabase-url={import.meta.env.PUBLIC_SUPABASE_URL}
+  data-supabase-key={import.meta.env.PUBLIC_SUPABASE_ANON_KEY}
+>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -17,6 +21,9 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"
     />
+    <script
+      src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.3/dist/umd/supabase.min.js"
+    ></script>
 
     <style>
       :root {
@@ -882,10 +889,14 @@
     ></script>
 
     <script is:inline>
-      // ── paste the entire <script> contents from the original here ──
       // @ts-nocheck
-      // @ts-nocheck
-      document.addEventListener("DOMContentLoaded", function () {
+      document.addEventListener("DOMContentLoaded", async function () {
+        // ── Supabase client ──
+        const { createClient } = window.supabase;
+        const _db = createClient(
+          document.documentElement.dataset.supabaseUrl,
+          document.documentElement.dataset.supabaseKey,
+        );
         const STORAGE_KEY = "quiet-index-literary-atlas-v2";
 
         const SEED_BOOKS = [
@@ -1023,22 +1034,42 @@
           });
         }
 
-        function save() {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(books));
+        async function save(book) {
+          await _db.from("books").upsert({
+            id: book.id,
+            title: book.title,
+            author: book.author,
+            year: book.year,
+            seminar: book.seminar,
+            note: book.note,
+            author_pin: book.authorPin,
+            setting_pins: book.settingPins,
+          });
         }
 
-        function load() {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (raw) {
-            try {
-              books = JSON.parse(raw);
-            } catch (e) {
-              books = [...SEED_BOOKS];
-            }
-            if (books.length === 0) books = [...SEED_BOOKS];
-          } else {
+        async function deleteFromDB(id) {
+          await _db.from("books").delete().eq("id", id);
+        }
+
+        async function load() {
+          const { data, error } = await _db
+            .from("books")
+            .select("*")
+            .order("created_at", { ascending: true });
+          if (error || !data || data.length === 0) {
             books = [...SEED_BOOKS];
-            save();
+            for (const b of SEED_BOOKS) await save(b);
+          } else {
+            books = data.map((row) => ({
+              id: row.id,
+              title: row.title,
+              author: row.author,
+              year: row.year,
+              seminar: row.seminar,
+              note: row.note,
+              authorPin: row.author_pin,
+              settingPins: row.setting_pins || [],
+            }));
           }
         }
 
@@ -1204,9 +1235,9 @@
             });
         };
 
-        window.deleteBook = function (id) {
+        window.deleteBook = async function (id) {
+          await deleteFromDB(id);
           books = books.filter((b) => b.id !== id);
-          save();
           activeBookId = null;
           map.closePopup();
           renderAll();
@@ -1409,7 +1440,7 @@
               settingPins,
             };
             books.push(book);
-            save();
+            await save();
             cancelAdd();
             renderAll();
             focusBook(book.id);
@@ -1497,7 +1528,7 @@
           });
         });
 
-        load();
+        await load();
         renderAll();
       });
     </script>
