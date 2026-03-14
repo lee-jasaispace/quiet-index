@@ -114,7 +114,16 @@ function formatDate(d: Date) {
       }
 
       <hr class="context-divider" />
+      <div class="context-card">
+        <div class="context-label">Tool</div>
+        <a href="/atlas" class="context-title">Literary Atlas</a>
+        <p class="context-excerpt">
+          A geographic index of reading — books mapped by author origin and
+          narrative setting.
+        </p>
+      </div>
 
+      <hr class="context-divider" />
       <div class="context-stats">
         Last updated: {formatDate(new Date(lastUpdated.data.date))}<br />
         {totalEntries}
