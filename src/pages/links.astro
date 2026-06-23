@@ -1,0 +1,105 @@
+---
+import Base from "../layouts/Base.astro";
+---
+<Base title="Links — The Quiet Index" bodyClass="links">
+  <main class="wrap" data-screen-label="Links">
+    <header class="head">
+      <div class="zone"><span class="dot"></span>Links</div>
+      <h1>Elsewhere</h1>
+      <p>The index keeps a few presences outside itself — where the working-out happens before it is quiet enough to be kept here.</p>
+    </header>
+
+    <nav class="list">
+      <a class="lnk" href="https://substack.com/@jasminelee961221#" rel="noopener">
+        <span class="num">01</span>
+        <span class="mid">
+          <span class="name">Dispatches from the Catalogue</span>
+          <span class="desc">A newsletter — irregular notes from the index, sent only when there is something worth sending.</span>
+        </span>
+        <span class="end"><span class="handle">Substack</span><span class="arrow">↗</span></span>
+      </a>
+
+      <a class="lnk" href="https://www.are.na/jasmine-lee-qmmw4sw-elw/channels" rel="noopener">
+        <span class="num">02</span>
+        <span class="mid">
+          <span class="name">Raw Material</span>
+          <span class="desc">Visual research, kept in the open — the channels things pass through before they are catalogued.</span>
+        </span>
+        <span class="end"><span class="handle">Are.na</span><span class="arrow">↗</span></span>
+      </a>
+
+      <a class="lnk" href="https://www.zotero.org/jasminesliteraryspace/library" rel="noopener">
+        <span class="num">03</span>
+        <span class="mid">
+          <span class="name">The Working Bibliography</span>
+          <span class="desc">Every source, with notes, made public and continually wrong in new ways.</span>
+        </span>
+        <span class="end"><span class="handle">Zotero</span><span class="arrow">↗</span></span>
+      </a>
+
+      <a class="lnk" href="#" rel="noopener">
+        <span class="num">04</span>
+        <span class="mid">
+          <span class="name">Specimens, Photographed...COMING SOON!</span>
+          <span class="desc">Objects from the Archive, in better light than they deserve.</span>
+        </span>
+        <span class="end"><span class="handle">Instagram</span><span class="arrow">↗</span></span>
+      </a>
+
+      <a class="lnk" href="thequietindex@outlook.com" rel="noopener">
+        <span class="num">05</span>
+        <span class="mid">
+          <span class="name">Correspondence</span>
+          <span class="desc">For acquisitions, corrections, and the offer of a thing someone could not bear to throw away.</span>
+        </span>
+        <span class="end"><span class="handle">Email</span><span class="arrow">↗</span></span>
+      </a>
+
+      <a class="lnk" href="#" rel="noopener">
+        <span class="num">06</span>
+        <span class="mid">
+          <span class="name">The Feed...COMING SOON!</span>
+          <span class="desc">Plain syndication, for those who prefer their index delivered without an envelope.</span>
+        </span>
+        <span class="end"><span class="handle">RSS</span><span class="arrow">↗</span></span>
+      </a>
+    </nav>
+
+    <p class="foot">The Quiet Index is a working document, revised continually. Begin again at the <a href="/">table</a>.</p>
+  </main>
+</Base>
+
+<style is:global>
+  .wrap{ max-width:720px; margin:0 auto; padding:0 28px; }
+  .head{ padding:88px 0 0; }
+  .head .zone{ display:flex; align-items:center; gap:7px; font-family:var(--ui); font-weight:300; font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }
+  .head .zone .dot{ width:6px; height:6px; border-radius:50%; background:var(--muted); }
+  .head h1{ font-family:var(--serif); font-style:italic; font-weight:400; font-size:clamp(44px,5.5vw,62px); line-height:1; color:var(--ink); margin:14px 0 0; }
+  .head p{ font-family:var(--body); font-size:15px; line-height:1.55; color:var(--ink); opacity:.74; margin:14px 0 0; max-width:48ch; text-wrap:pretty; }
+
+  .list{ margin:48px 0 0; border-top:0.5px solid var(--border); }
+  .lnk{
+    display:grid; grid-template-columns:48px 1fr auto; align-items:baseline; gap:24px;
+    padding:26px 8px 26px 0; border-bottom:0.5px solid var(--border);
+    text-decoration:none; color:var(--ink);
+  }
+  .lnk:hover{ background:var(--surface); }
+  .lnk .num{ font-family:var(--ui); font-weight:300; font-size:12px; letter-spacing:.06em; color:var(--muted); }
+  .lnk .mid .name{ display:block; font-family:var(--serif); font-style:italic; font-weight:400; font-size:27px; line-height:1.08; color:var(--ink); }
+  .lnk .mid .desc{ display:block; font-family:var(--ui); font-weight:300; font-size:13px; line-height:1.5; color:var(--muted); margin-top:7px; max-width:46ch; }
+  .lnk .end{ display:flex; align-items:baseline; gap:14px; white-space:nowrap; }
+  .lnk .handle{ font-family:var(--ui); font-weight:300; font-size:12.5px; letter-spacing:.02em; color:var(--muted); }
+  .lnk .arrow{ font-family:var(--ui); font-weight:300; font-size:15px; color:var(--muted); opacity:0; transform:translate(-3px,0); transition:opacity .15s ease, transform .15s ease; }
+  .lnk:hover .arrow{ opacity:1; transform:translate(0,0); color:var(--ink); }
+  .lnk:hover .handle{ color:var(--ink); }
+
+  .foot{ font-family:var(--ui); font-weight:300; font-size:12.5px; line-height:1.6; color:var(--muted); letter-spacing:.02em; margin:40px 0 120px; }
+  .foot a{ color:var(--ink); text-decoration:none; border-bottom:1px solid var(--border); }
+  .foot a:hover{ border-bottom-color:var(--ink); }
+
+  @media (max-width:560px){
+    .lnk{ grid-template-columns:32px 1fr; }
+    .lnk .end{ grid-column:2; margin-top:10px; }
+    .lnk .arrow{ display:none; }
+  }
+</style>

@@ -1,201 +1,266 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import { getCollection } from "astro:content";
-
-const allEntries = await getCollection("entries");
-
-// Sort by date descending
-const sorted = allEntries.sort(
-  (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime(),
-);
-
-// Group by year
-const grouped = sorted.reduce(
-  (acc, entry) => {
-    const year = new Date(entry.data.date).getFullYear();
-    if (!acc[year]) acc[year] = [];
-    acc[year].push(entry);
-    return acc;
-  },
-  {} as Record<number, typeof sorted>,
-);
-
-const years = Object.keys(grouped)
-  .map(Number)
-  .sort((a, b) => b - a);
-
-const monthNames = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
+import Base from "../layouts/Base.astro";
 ---
+<Base title="Archive — The Quiet Index" bodyClass="archive">
+  <header class="arc-head">
+    <div class="lead">
+      <div class="zone"><span class="dot arc-dot"></span>Archive</div>
+      <h1>A Cabinet of Curiosities</h1>
+      <p>Things marked down, kept, and not yet finished with. Each specimen carries its own state of development — ghosted while still being researched, half-developed in drafting, fully present once catalogued. Pass the loupe over the case to bring any one of them into focus.</p>
+    </div>
+    <div class="arc-tools">
+      <div class="filters" id="filters">
+        <button data-cat="all" class="active">All</button>
+        <button data-cat="mourning">Mourning Objects</button>
+        <button data-cat="specimen">Specimens</button>
+        <button data-cat="image">Found Images</button>
+        <button data-cat="margin">Marginalia</button>
+        <button data-cat="ephemera">Ephemera</button>
+      </div>
+      <div class="loupe-toggle on" id="loupeToggle"><span class="sw"></span><span>Loupe</span></div>
+    </div>
+  </header>
 
-<BaseLayout title="Archive — The Quiet Index">
-  <div class="filter-bar">
-    <button class="filter-btn active" data-filter="all">All</button>
-    <button class="filter-btn" data-filter="Seminars">Seminars</button>
-    <button class="filter-btn" data-filter="Curatorial">Curatorial</button>
-    <button class="filter-btn" data-filter="Philosophy">Philosophy</button>
-  </div>
+  <main class="vitrine" id="vitrine" data-screen-label="Archive">
 
-  <div class="archive-body">
-    {
-      years.map((year) => (
-        <div class="year-group" data-year={year}>
-          <div class="year-label">{year}</div>
-          <div class="year-entries">
-            {grouped[year].map((entry) => (
-              <a
-                href={`/${entry.slug}`}
-                class="entry-row"
-                data-type={entry.data.type}
-              >
-                <div class="entry-left">
-                  <div class="entry-title">{entry.data.title}</div>
-                  <div class="entry-type">{entry.data.type}</div>
-                </div>
-                <div class="entry-date">
-                  {monthNames[new Date(entry.data.date).getMonth()]}
-                </div>
-              </a>
-            ))}
-          </div>
+    <article class="spec s-catalogued" data-cat="mourning" data-ar="0.78" data-catno="QI-0047" data-name="Mourning Brooch, Jet" data-cat-label="Mourning Objects" data-status="Catalogued" data-acquired="2024" data-provenance="Whitby, by descent" data-note="A brooch of carved Whitby jet, the cheapest of the mourning materials and therefore the most common. Worn close to the throat. I keep it for the way it insists that grief was once a thing one wore in public, on a schedule, with rules.">
+      <div class="ph"><span class="catno">QI-0047</span></div>
+      <div class="sname">Mourning Brooch, Jet</div>
+      <div class="smeta">Mourning Objects · acq. 2024</div>
+      <div class="srow"><span class="status"><span class="sd c"></span>Catalogued</span></div>
+    </article>
+
+    <article class="spec s-researching" data-cat="mourning" data-ar="1.18" data-catno="QI-0051" data-name="Hair, Plaited" data-cat-label="Mourning Objects" data-status="Researching" data-acquired="2025" data-provenance="unknown lot, est. 1880s" data-note="A plait of human hair, kept behind glass. Sentimental jewelry made from the hair of the dead was an industry. I have not yet established whose this was, or whether the question is answerable, or whether answering it would be a kindness.">
+      <div class="ph"><span class="catno">QI-0051</span></div>
+      <div class="sname">Hair, Plaited</div>
+      <div class="smeta">Mourning Objects · acq. 2025</div>
+      <div class="srow"><span class="status"><span class="sd r"></span>Researching</span></div>
+    </article>
+
+    <article class="spec s-drafting" data-cat="specimen" data-ar="1.0" data-catno="QI-0012" data-name="Specimen: Indigo, Faded" data-cat-label="Specimens" data-status="Drafting" data-acquired="2023" data-provenance="textile fragment, provenance lost" data-note="A square of cloth that was once indigo and is now the memory of indigo. Fugitive dyes were called fugitive because they fled — from light, from washing, from the object's own intention to stay one color. A useful word for a great many things kept here.">
+      <div class="ph" style="background-image:none;background:#5C6B86;"><span class="catno">QI-0012</span></div>
+      <div class="sname">Indigo, Faded</div>
+      <div class="smeta">Specimens · acq. 2023</div>
+      <div class="srow"><span class="status"><span class="sd d"></span>Drafting</span></div>
+    </article>
+
+    <article class="spec s-catalogued" data-cat="image" data-ar="1.34" data-catno="QI-0033" data-name="Found Photograph, Two Figures" data-cat-label="Found Images" data-status="Catalogued" data-acquired="2024" data-provenance="flea market, unmarked" data-note="Two people stand at the edge of a frame that has cropped whatever they were looking at. The photograph keeps their attention without keeping its object. I bought it for a dollar. It is the most expensive thing here, by the measure that matters.">
+      <div class="ph"><span class="catno">QI-0033</span></div>
+      <div class="sname">Two Figures, Cropped</div>
+      <div class="smeta">Found Images · acq. 2024</div>
+      <div class="srow"><span class="status"><span class="sd c"></span>Catalogued</span></div>
+    </article>
+
+    <article class="spec s-researching" data-cat="margin" data-ar="0.92" data-catno="QI-0061" data-name="Annotated Page, Anon." data-cat-label="Marginalia" data-status="Researching" data-acquired="2025" data-provenance="excised from a discarded library copy" data-note="A single page, dense with another reader's pencil. They argued with the text in a hand I am slowly learning to read. The marginalia is more alive than the prose it surrounds. I am trying to reconstruct the book from the quarrel.">
+      <div class="ph"><span class="catno">QI-0061</span></div>
+      <div class="sname">Page, Annotated</div>
+      <div class="smeta">Marginalia · acq. 2025</div>
+      <div class="srow"><span class="status"><span class="sd r"></span>Researching</span></div>
+    </article>
+
+    <article class="spec s-catalogued" data-cat="ephemera" data-ar="0.66" data-catno="QI-0008" data-name="Pressed Fern, Catalogued" data-cat-label="Ephemera" data-status="Catalogued" data-acquired="2022" data-provenance="found in a secondhand atlas" data-note="A fern pressed flat between the pages of an atlas, marking a country that no longer goes by that name. Two kinds of obsolescence, kept together. The fern has outlasted the border.">
+      <div class="ph"><span class="catno">QI-0008</span></div>
+      <div class="sname">Pressed Fern</div>
+      <div class="smeta">Ephemera · acq. 2022</div>
+      <div class="srow"><span class="status"><span class="sd c"></span>Catalogued</span></div>
+    </article>
+
+    <article class="spec s-drafting" data-cat="specimen" data-ar="1.46" data-catno="QI-0024" data-name="Mineral, Unlabelled" data-cat-label="Specimens" data-status="Drafting" data-acquired="2023" data-provenance="estate sale, no card" data-note="A rock that someone, once, thought worth keeping, and labelled, and then the label was lost. So now it is a rock that was important to a person I cannot name, for a reason I cannot recover. I keep it as a study in how meaning detaches.">
+      <div class="ph"><span class="catno">QI-0024</span></div>
+      <div class="sname">Mineral, Unlabelled</div>
+      <div class="smeta">Specimens · acq. 2023</div>
+      <div class="srow"><span class="status"><span class="sd d"></span>Drafting</span></div>
+    </article>
+
+    <article class="spec s-catalogued" data-cat="image" data-ar="0.84" data-catno="QI-0039" data-name="Tintype, Sitter Unknown" data-cat-label="Found Images" data-status="Catalogued" data-acquired="2024" data-provenance="dealer lot, c.1870" data-note="A tintype, the sitter composed and unsmiling, as the long exposure required. We mistake their stillness for solemnity. They were only holding very still. Most of what we read as the mood of the past is just the slowness of its instruments.">
+      <div class="ph"><span class="catno">QI-0039</span></div>
+      <div class="sname">Tintype, Unknown</div>
+      <div class="smeta">Found Images · acq. 2024</div>
+      <div class="srow"><span class="status"><span class="sd c"></span>Catalogued</span></div>
+    </article>
+
+    <article class="spec s-researching" data-cat="ephemera" data-ar="1.1" data-catno="QI-0070" data-name="Ticket Stub, Illegible" data-cat-label="Ephemera" data-status="Researching" data-acquired="2025" data-provenance="found in a coat pocket" data-note="A ticket to something, on a date I cannot make out, kept by someone for a reason that died with them. The stub is the proof of an evening with the evening removed. I am collecting these. I do not yet know what they are evidence of.">
+      <div class="ph"><span class="catno">QI-0070</span></div>
+      <div class="sname">Ticket Stub</div>
+      <div class="smeta">Ephemera · acq. 2025</div>
+      <div class="srow"><span class="status"><span class="sd r"></span>Researching</span></div>
+    </article>
+
+    <article class="spec s-drafting" data-cat="margin" data-ar="1.26" data-catno="QI-0055" data-name="Underlined Sentence" data-cat-label="Marginalia" data-status="Drafting" data-acquired="2024" data-provenance="my own copy, returned to me" data-note="A sentence I underlined a decade ago, in a book I lent and forgot and was recently given back. I no longer agree with the underlining. The disagreement with my younger self is the most honest conversation I have had this year.">
+      <div class="ph"><span class="catno">QI-0055</span></div>
+      <div class="sname">Underlined Sentence</div>
+      <div class="smeta">Marginalia · acq. 2024</div>
+      <div class="srow"><span class="status"><span class="sd d"></span>Drafting</span></div>
+    </article>
+
+    <article class="spec s-catalogued" data-cat="mourning" data-ar="1.0" data-catno="QI-0044" data-name="Memorial Card, Printed" data-cat-label="Mourning Objects" data-status="Catalogued" data-acquired="2024" data-provenance="bundle of twelve, one kept" data-note="A printed card announcing a death, edged in black, the typography doing the work of the face. They came in bundles, identical but for the name. I kept one and let the others go, which is its own small unrepeatable act of selection.">
+      <div class="ph"><span class="catno">QI-0044</span></div>
+      <div class="sname">Memorial Card</div>
+      <div class="smeta">Mourning Objects · acq. 2024</div>
+      <div class="srow"><span class="status"><span class="sd c"></span>Catalogued</span></div>
+    </article>
+
+    <article class="spec s-researching" data-cat="specimen" data-ar="0.72" data-catno="QI-0066" data-name="Seed, Unidentified" data-cat-label="Specimens" data-status="Researching" data-acquired="2025" data-provenance="fell from a borrowed book" data-note="A single seed, dormant or dead — there is no way to know which without ending the question by planting it. So it stays in its envelope, holding both possibilities at once, which is the only state in which it is interesting to me.">
+      <div class="ph"><span class="catno">QI-0066</span></div>
+      <div class="sname">Seed, Unidentified</div>
+      <div class="smeta">Specimens · acq. 2025</div>
+      <div class="srow"><span class="status"><span class="sd r"></span>Researching</span></div>
+    </article>
+
+    <article class="spec s-catalogued" data-cat="image" data-ar="1.12" data-catno="QI-0019" data-name="Postcard, Unsent" data-cat-label="Found Images" data-status="Catalogued" data-acquired="2023" data-provenance="dealer, blank verso" data-note="A postcard of a view, never written on, never sent. The whole apparatus of correspondence assembled and then declined. I am drawn to the things that were prepared for a use they never received.">
+      <div class="ph"><span class="catno">QI-0019</span></div>
+      <div class="sname">Postcard, Unsent</div>
+      <div class="smeta">Found Images · acq. 2023</div>
+      <div class="srow"><span class="status"><span class="sd c"></span>Catalogued</span></div>
+    </article>
+
+    <article class="spec s-drafting" data-cat="ephemera" data-ar="0.9" data-catno="QI-0058" data-name="Receipt, Folded Thin" data-cat-label="Ephemera" data-status="Drafting" data-acquired="2024" data-provenance="found in a wallet, secondhand" data-note="A receipt folded to almost nothing, soft with handling, the ink gone. Someone kept this against a need to remember a purchase, and the keeping outlasted the memory and then the ink. What remains is the gesture of keeping, abstracted from its object.">
+      <div class="ph"><span class="catno">QI-0058</span></div>
+      <div class="sname">Receipt, Folded</div>
+      <div class="smeta">Ephemera · acq. 2024</div>
+      <div class="srow"><span class="status"><span class="sd d"></span>Drafting</span></div>
+    </article>
+
+    <article class="spec s-catalogued" data-cat="margin" data-ar="1.05" data-catno="QI-0030" data-name="Index Card, Cross-Referenced" data-cat-label="Marginalia" data-status="Catalogued" data-acquired="2023" data-provenance="from a dismantled card catalogue" data-note="A library index card, retired when the catalogue went digital. It points to a book by a system no longer in use, in a building that may no longer hold it. A finding aid that has lost its way. I find it unbearably moving and cannot fully say why.">
+      <div class="ph"><span class="catno">QI-0030</span></div>
+      <div class="sname">Index Card</div>
+      <div class="smeta">Marginalia · acq. 2023</div>
+      <div class="srow"><span class="status"><span class="sd c"></span>Catalogued</span></div>
+    </article>
+
+    <article class="spec s-researching" data-cat="mourning" data-ar="1.4" data-catno="QI-0073" data-name="Veil Fragment, Black" data-cat-label="Mourning Objects" data-status="Researching" data-acquired="2026" data-provenance="acquired this spring, unstudied" data-note="A fragment of mourning veil, the crape stiff and dulled by design — it was made never to catch the light, so that grief would not glitter. The most recent acquisition. I have not yet decided what it has to teach me, only that it does.">
+      <div class="ph"><span class="catno">QI-0073</span></div>
+      <div class="sname">Veil Fragment</div>
+      <div class="smeta">Mourning Objects · acq. 2026</div>
+      <div class="srow"><span class="status"><span class="sd r"></span>Researching</span></div>
+    </article>
+
+  </main>
+
+  <div class="loupe" id="loupe"><div class="clone" id="loupeClone"></div><div class="cross"></div></div>
+
+  <div class="scrim" id="scrim" role="dialog" aria-modal="true">
+    <div class="modal" id="modal">
+      <button class="m-close" id="mClose" aria-label="Close">×</button>
+      <div class="m-img" id="mImg"><span class="catno" id="mCatno"></span></div>
+      <div class="m-body">
+        <div class="m-zone" id="mZone">Archive · Specimens</div>
+        <h2 class="m-name" id="mName">Specimen</h2>
+        <p class="m-note" id="mNote"></p>
+        <div class="m-facts">
+          <dl>
+            <dt>Catalogue №</dt><dd id="fCatno"></dd>
+            <dt>Status</dt><dd id="fStatus"></dd>
+            <dt>Acquired</dt><dd id="fAcq"></dd>
+            <dt>Provenance</dt><dd id="fProv"></dd>
+          </dl>
         </div>
-      ))
-    }
+      </div>
+    </div>
   </div>
-</BaseLayout>
+</Base>
 
-<style>
-  .filter-bar {
-    display: flex;
-    border-bottom: 1px solid var(--rule);
-    padding: 0 48px;
-    margin-top: 80px;
-  }
+<style is:global>
+  .arc-head{ display:flex; align-items:flex-end; justify-content:space-between; gap:28px; flex-wrap:wrap; padding:34px 40px 22px; }
+  .arc-head .lead{ max-width:54ch; }
+  .arc-dot{ background:var(--pink-mid); }
+  .arc-head h1{ font-family:var(--serif); font-style:italic; font-weight:400; font-size:46px; line-height:1; color:var(--ink); margin:10px 0 0; }
+  .arc-head p{ font-family:var(--body); font-size:15px; line-height:1.55; color:var(--ink); opacity:.74; margin:12px 0 0; text-wrap:pretty; }
+  .arc-tools{ display:flex; flex-direction:column; align-items:flex-end; gap:12px; }
+  .filters{ display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end; }
+  .filters button{ font-family:var(--ui); font-weight:300; font-size:12.5px; letter-spacing:.02em; color:var(--ink); background:transparent; border:0.5px solid var(--border); border-radius:2px; padding:6px 13px; cursor:pointer; }
+  .filters button:hover{ background:var(--surface); }
+  .loupe-toggle{ display:flex; align-items:center; gap:9px; font-family:var(--ui); font-weight:300; font-size:12px; letter-spacing:.02em; color:var(--muted); cursor:pointer; user-select:none; }
+  .loupe-toggle .sw{ width:30px; height:17px; border-radius:9px; border:0.5px solid var(--border); background:var(--surface); position:relative; }
+  .loupe-toggle .sw::after{ content:""; position:absolute; top:2px; left:2px; width:11px; height:11px; border-radius:50%; background:var(--muted); }
+  .loupe-toggle.on .sw{ background:var(--pink-light); border-color:var(--pink-mid); }
+  .loupe-toggle.on .sw::after{ left:15px; background:var(--pink-dark); }
 
-  .filter-btn {
-    font-family: var(--sans);
-    font-size: 0.82rem;
-    color: var(--ink-light);
-    background: none;
-    border: none;
-    border-bottom: 2px solid transparent;
-    padding: 16px 24px 14px;
-    cursor: pointer;
-    letter-spacing: 0.04em;
-    margin-bottom: -1px;
-    transition: color 0.2s;
-  }
-  .filter-btn:first-child {
-    padding-left: 0;
-  }
-  .filter-btn.active {
-    color: var(--ink);
-    border-bottom-color: var(--ink);
-    font-weight: 500;
-  }
-  .filter-btn:hover {
-    color: var(--ink);
-  }
+  .vitrine{ padding:8px 40px 120px; column-count:5; column-gap:20px; }
+  @media (max-width:1500px){ .vitrine{ column-count:4; } }
+  @media (max-width:1180px){ .vitrine{ column-count:3; } }
+  @media (max-width:860px){ .vitrine{ column-count:2; column-gap:14px; padding:8px 22px 80px; } }
+  @media (max-width:520px){ .vitrine{ column-count:1; } }
 
-  .archive-body {
-    padding: 0 48px 96px;
-  }
+  .spec{ display:inline-block; width:100%; break-inside:avoid; margin:0 0 20px; background:var(--frost); border:0.5px solid var(--border); padding:12px 12px 14px; cursor:pointer; vertical-align:top; }
+  .spec:hover{ border-color:var(--ink); background:var(--frost-hover); }
+  .spec .ph{ width:100%; background-color:var(--pink-light); background-image:repeating-linear-gradient(45deg,rgba(200,144,152,.22) 0 9px,transparent 9px 18px); border:0.5px solid var(--border); display:flex; align-items:flex-end; justify-content:flex-start; position:relative; }
+  .spec .ph .catno{ font-family:ui-monospace,"SFMono-Regular",Menlo,monospace; font-size:10px; letter-spacing:.04em; color:var(--muted); background:rgba(250,250,250,.78); padding:2px 6px; margin:8px; }
+  .spec .sname{ font-family:var(--serif); font-style:italic; font-size:21px; line-height:1.12; color:var(--ink); margin:11px 0 0; }
+  .spec .smeta{ font-family:var(--ui); font-weight:300; font-size:11.5px; letter-spacing:.02em; color:var(--muted); margin:6px 0 0; }
+  .spec .srow{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:10px; }
+  .status{ display:inline-flex; align-items:center; gap:6px; font-family:var(--ui); font-weight:300; font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+  .status .sd{ width:6px; height:6px; border-radius:50%; }
+  .sd.r{ background:var(--pink-mid); } .sd.d{ background:var(--blue-mid); } .sd.c{ background:var(--ink); }
+  .spec.s-researching .ph{ filter:grayscale(1) contrast(.9); opacity:.5; border-style:dashed; }
+  .spec.s-researching .sname{ opacity:.6; }
+  .spec.s-drafting .ph{ filter:grayscale(.45); opacity:.82; }
+  .spec[hidden]{ display:none; }
 
-  .year-group {
-    display: grid;
-    grid-template-columns: 80px 1fr;
-  }
+  .loupe{ position:fixed; top:0; left:0; width:240px; height:240px; border-radius:50%; pointer-events:none; z-index:300; overflow:hidden; display:none; border:1px solid rgba(144,96,112,.5); box-shadow:0 0 0 7px rgba(250,250,250,.55),0 18px 50px rgba(17,17,16,.22),inset 0 0 30px rgba(17,17,16,.08); }
+  .loupe.active{ display:block; }
+  .loupe .clone{ position:absolute; top:0; left:0; transform-origin:0 0; background:var(--page); }
+  .loupe .cross{ position:absolute; inset:0; pointer-events:none; }
+  .loupe .cross::before,.loupe .cross::after{ content:""; position:absolute; background:rgba(144,96,112,.35); }
+  .loupe .cross::before{ left:50%; top:46%; width:1px; height:8%; transform:translateX(-.5px); }
+  .loupe .cross::after{ top:50%; left:46%; height:1px; width:8%; transform:translateY(-.5px); }
+  .loupe .clone .spec .ph{ filter:none !important; opacity:1 !important; border-style:solid !important; }
+  .loupe .clone .spec .sname{ opacity:1 !important; }
 
-  .year-label {
-    font-family: var(--sans);
-    font-size: 0.82rem;
-    color: var(--ink-faint);
-    letter-spacing: 0.04em;
-    padding-top: 48px;
-    position: sticky;
-    top: 96px;
-    align-self: start;
-  }
-
-  .year-entries {
-    border-left: 1px solid var(--rule);
-    padding-left: 48px;
-  }
-
-  .entry-row {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    padding: 28px 0;
-    border-bottom: 1px solid var(--rule);
-    cursor: pointer;
-    text-decoration: none;
-    color: inherit;
-  }
-  .entry-row:hover .entry-title {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-
-  .entry-title {
-    font-family: var(--serif-display);
-    font-size: 1.15rem;
-    font-weight: 400;
-    color: var(--ink);
-    margin-bottom: 4px;
-    line-height: 1.3;
-  }
-  .entry-type {
-    font-family: var(--sans);
-    font-size: 0.72rem;
-    color: var(--ink-faint);
-    letter-spacing: 0.06em;
-  }
-  .entry-date {
-    font-family: var(--sans);
-    font-size: 0.78rem;
-    color: var(--ink-faint);
-    white-space: nowrap;
-    margin-left: 32px;
-    letter-spacing: 0.04em;
-  }
+  .scrim{ position:fixed; inset:0; z-index:400; display:none; align-items:center; justify-content:center; padding:40px; background:rgba(240,221,224,.42); backdrop-filter:blur(7px); -webkit-backdrop-filter:blur(7px); }
+  .scrim.open{ display:flex; }
+  .modal{ width:760px; max-width:100%; max-height:86vh; overflow:auto; background:var(--frost); border:0.5px solid var(--border); box-shadow:0 30px 80px rgba(17,17,16,.2); display:grid; grid-template-columns:300px 1fr; position:relative; }
+  .modal .m-img{ background-color:var(--pink-light); background-image:repeating-linear-gradient(45deg,rgba(200,144,152,.22) 0 10px,transparent 10px 20px); border-right:0.5px solid var(--border); min-height:340px; position:relative; }
+  .modal .m-img .catno{ position:absolute; left:14px; bottom:14px; font-family:ui-monospace,Menlo,monospace; font-size:11px; color:var(--muted); background:rgba(250,250,250,.8); padding:3px 7px; }
+  .modal .m-body{ padding:26px 28px 30px; }
+  .modal .m-zone{ font-family:var(--ui); font-weight:300; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+  .modal .m-name{ font-family:var(--serif); font-style:italic; font-size:32px; line-height:1.08; color:var(--ink); margin:9px 0 0; }
+  .modal .m-note{ font-family:var(--body); font-size:14.5px; line-height:1.62; color:var(--ink); opacity:.84; margin:16px 0 0; text-wrap:pretty; }
+  .modal .m-facts{ margin:22px 0 0; border-top:0.5px solid var(--border); }
+  .modal .m-facts dl{ display:grid; grid-template-columns:auto 1fr; gap:0; margin:0; }
+  .modal .m-facts dt{ font-family:var(--ui); font-weight:300; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); padding:11px 18px 11px 0; border-bottom:0.5px solid var(--border); }
+  .modal .m-facts dd{ font-family:var(--ui); font-weight:400; font-size:13px; color:var(--ink); margin:0; padding:11px 0; border-bottom:0.5px solid var(--border); display:flex; align-items:center; }
+  .modal .m-close{ position:absolute; top:14px; right:16px; font-family:var(--ui); font-weight:300; font-size:22px; line-height:1; color:var(--ink); background:transparent; border:none; cursor:pointer; z-index:2; }
+  .modal .m-close:hover{ color:var(--pink-dark); }
+  @media (max-width:640px){ .modal{ grid-template-columns:1fr; } .modal .m-img{ min-height:200px; border-right:none; border-bottom:0.5px solid var(--border); } }
 </style>
 
-<script>
-  document.querySelectorAll(".filter-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document
-        .querySelectorAll(".filter-btn")
-        .forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
+<script is:inline>
+(function(){
+  var vitrine = document.getElementById('vitrine');
+  var specs = Array.prototype.slice.call(vitrine.querySelectorAll('.spec'));
+  specs.forEach(function(s){ s.querySelector('.ph').style.aspectRatio = parseFloat(s.getAttribute('data-ar')) || 1; });
 
-      const filter = btn.getAttribute("data-filter");
-
-      document.querySelectorAll(".entry-row").forEach((row) => {
-        const type = row.getAttribute("data-type");
-        (row as HTMLElement).style.display =
-          filter === "all" || type === filter ? "" : "none";
-      });
-
-      document.querySelectorAll(".year-group").forEach((group) => {
-        const rows = group.querySelectorAll(".entry-row");
-        const anyVisible = Array.from(rows).some(
-          (r) => (r as HTMLElement).style.display !== "none",
-        );
-        (group as HTMLElement).style.display = anyVisible ? "" : "none";
-      });
+  var filters = document.getElementById('filters');
+  filters.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    var cat = b.getAttribute('data-cat');
+    filters.querySelectorAll('button').forEach(function(x){
+      var on=x===b; x.classList.toggle('active',on);
+      x.style.background=on?'#F0DDE0':''; x.style.borderColor=on?'#C89098':''; x.style.color=on?'#906070':'';
     });
+    specs.forEach(function(s){ s.hidden=!(cat==='all'||s.getAttribute('data-cat')===cat); });
+    rebuildClone();
   });
+  (function(){ var b=filters.querySelector('button.active'); b.style.background='#F0DDE0'; b.style.borderColor='#C89098'; b.style.color='#906070'; })();
+
+  var loupe=document.getElementById('loupe'), clone=document.getElementById('loupeClone'), toggle=document.getElementById('loupeToggle');
+  var D=240,Z=1.85,loupeOn=true,cloneBuilt=false,rafPending=false,lastX=0,lastY=0;
+  var isCoarse=window.matchMedia('(hover:none) and (pointer:coarse)').matches;
+  function rebuildClone(){ clone.innerHTML=vitrine.innerHTML; clone.style.width=vitrine.getBoundingClientRect().width+'px'; }
+  function positionLoupe(x,y){ var r=vitrine.getBoundingClientRect(); loupe.style.left=(x-D/2)+'px'; loupe.style.top=(y-D/2)+'px'; clone.style.transform='translate('+(D/2-(x-r.left)*Z)+'px,'+(D/2-(y-r.top)*Z)+'px) scale('+Z+')'; }
+  window.addEventListener('pointermove',function(e){ lastX=e.clientX; lastY=e.clientY; if(rafPending)return; rafPending=true; requestAnimationFrame(function(){ rafPending=false; var r=vitrine.getBoundingClientRect(); if(lastX>=r.left&&lastX<=r.right&&lastY>=r.top&&lastY<=r.bottom&&loupeOn&&!isCoarse){ loupe.classList.add('active'); positionLoupe(lastX,lastY); }else{ loupe.classList.remove('active'); } }); },{passive:true});
+  toggle.addEventListener('click',function(){ loupeOn=!loupeOn; toggle.classList.toggle('on',loupeOn); if(!loupeOn)loupe.classList.remove('active'); if(loupeOn&&!cloneBuilt){rebuildClone();cloneBuilt=true;} });
+  if(!isCoarse){ rebuildClone(); cloneBuilt=true; }else{ toggle.style.display='none'; }
+
+  var scrim=document.getElementById('scrim'),mClose=document.getElementById('mClose');
+  var flds={img:document.getElementById('mImg'),catnoTag:document.getElementById('mCatno'),zone:document.getElementById('mZone'),name:document.getElementById('mName'),note:document.getElementById('mNote'),fCatno:document.getElementById('fCatno'),fStatus:document.getElementById('fStatus'),fAcq:document.getElementById('fAcq'),fProv:document.getElementById('fProv')};
+  function sdc(s){ return s==='Researching'?'r':(s==='Drafting'?'d':'c'); }
+  function openSpec(s){ var d=s.dataset; flds.zone.textContent='Archive · '+d.catLabel; flds.name.textContent=d.name; flds.note.textContent=d.note; flds.catnoTag.textContent=d.catno; flds.fCatno.textContent=d.catno; flds.fStatus.innerHTML='<span class="status"><span class="sd '+sdc(d.status)+'"></span>'+d.status+'</span>'; flds.fAcq.textContent=d.acquired; flds.fProv.textContent=d.provenance; var ph=s.querySelector('.ph'); flds.img.style.backgroundImage=getComputedStyle(ph).backgroundImage; flds.img.style.backgroundColor=getComputedStyle(ph).backgroundColor; scrim.classList.add('open'); document.body.style.overflow='hidden'; }
+  function closeModal(){ scrim.classList.remove('open'); document.body.style.overflow=''; }
+  specs.forEach(function(s){ s.addEventListener('click',function(){ openSpec(s); }); });
+  mClose.addEventListener('click',closeModal);
+  scrim.addEventListener('click',function(e){ if(e.target===scrim)closeModal(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape')closeModal(); });
+})();
 </script>

@@ -1,75 +1,51 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
+import Base from "../layouts/Base.astro";
 ---
-
-<BaseLayout title="Philosophy — The Quiet Index">
-  <div class="simple-page">
-    <h1>Philosophy</h1>
-
-    <div class="section">
-      <h2>On the Index</h2>
-      <p>
-        An index is not neutral. Every act of indexing is an act of
-        interpretation— of determining what matters, what connects, what
-        deserves preservation. The Quiet Index acknowledges this subjectivity
-        while striving for precision.
-      </p>
+<Base title="Philosophy — The Quiet Index" bodyClass="philosophy" showNav={false}>
+  <a class="phi-logo" href="/">The Quiet Index</a>
+  <main class="phi-stage">
+    <div class="phi-text" data-screen-label="Philosophy">
+      <p>Everything here is provisional.</p>
+      <p>To keep a thing is not to finish it — only to refuse, for now, to lose it.</p>
+      <p>The index is not a finding aid. It is a record of what was worth marking down, which is not the same thing as what was important.<span class="caret" aria-hidden="true"></span></p>
     </div>
+  </main>
+</Base>
 
-    <div class="section">
-      <h2>On Process</h2>
-      <p>
-        The artifact is less interesting than the conditions of its emergence.
-        What questions were asked? What constraints shaped the inquiry? What was
-        deliberately left out? These margins contain the real work.
-      </p>
-    </div>
-
-    <div class="section">
-      <h2>On Silence</h2>
-      <p>
-        Not everything needs to be said. The gaps between entries are as
-        meaningful as the entries themselves. Silence is not absence—it is the
-        space where meaning accumulates.
-      </p>
-    </div>
-
-    <div class="section">
-      <h2>On Adjacency</h2>
-      <p>
-        A seminar can sit beside an essay, which can sit beside a curatorial
-        note. The Index resists hierarchy. It insists on adjacency as a
-        methodology— allowing unlike things to speak to each other.
-      </p>
-    </div>
-  </div>
-</BaseLayout>
-
-<style>
-  .simple-page {
-    max-width: 680px;
-    margin: 0 auto;
-    padding: 72px 48px 96px;
+<style is:global>
+  html, body { height: 100%; }
+  body.philosophy {
+    background: #FAFAFA;
+    height: 100vh; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
   }
-  h1 {
-    font-family: var(--serif-display);
-    font-size: clamp(2rem, 4vw, 2.8rem);
-    font-weight: 400;
-    margin-bottom: 48px;
-    letter-spacing: -0.01em;
+  .phi-logo {
+    position: fixed; top: 26px; left: 40px; z-index: 10;
+    font-family: var(--serif); font-style: italic; font-weight: 400;
+    font-size: 22px; line-height: 1.15; color: var(--ink); text-decoration: none; white-space: nowrap;
+    opacity: .62; transition: opacity .15s ease;
   }
-  .section {
-    margin-bottom: 48px;
+  .phi-logo:hover { opacity: 1; }
+  .phi-stage { width: 100%; padding: 48px; display: flex; justify-content: center; }
+  .phi-text {
+    max-width: 24em;
+    font-family: var(--serif); font-style: italic; font-weight: 400;
+    font-size: clamp(27px, 3.3vw, 41px); line-height: 1.52; color: var(--ink);
+    text-align: center; text-wrap: balance;
   }
-  h2 {
-    font-family: var(--serif-display);
-    font-size: 1.15rem;
-    font-weight: 500;
-    color: var(--ink-light);
-    margin-bottom: 16px;
+  .phi-text p { margin: 0 0 1.2em; }
+  .phi-text p:last-child { margin-bottom: 0; }
+  .caret {
+    display: inline-block; width: 0.055em; height: 0.84em; margin-left: .1em;
+    transform: translateY(.1em); background: var(--ink); border-radius: 1px;
+    animation: caret-blink 1.15s ease-in-out infinite, caret-glow 2.6s ease-in-out infinite;
   }
-  p {
-    font-size: 1.05rem;
-    line-height: 1.85;
+  @keyframes caret-blink { 0%,42%{ opacity:1; } 58%,100%{ opacity:.16; } }
+  @keyframes caret-glow {
+    0%,100%{ box-shadow:0 0 0 0 rgba(200,144,152,0); }
+    50%{ box-shadow:0 0 15px 3px rgba(200,144,152,.42); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .caret { animation: none; box-shadow: 0 0 12px 2px rgba(200,144,152,.32); }
   }
 </style>

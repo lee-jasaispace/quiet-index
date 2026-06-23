@@ -1,0 +1,189 @@
+---
+import Base from "../layouts/Base.astro";
+---
+<Base title="Influenced By — The Quiet Index" bodyClass="influenced">
+  <main class="stage">
+    <div class="field" id="field" data-screen-label="Influenced By">
+      <div class="lede">
+        <div class="z"><span class="dot"></span>Influenced By</div>
+        Not a bibliography. The people and forms whose way of paying attention I have tried, and failed, and tried again to learn.
+      </div>
+      <p class="hint" id="hint">drag to rearrange</p>
+
+      <article class="infl big" data-id="hartman" data-x="40" data-y="92" data-w="384" data-rot="0">
+        <div class="zone"><span class="dot"></span>History · Archive</div>
+        <h2 class="name">Saidiya Hartman</h2>
+        <p class="took">what the record refused to hold</p>
+        <p class="anno">On the lives the archive kept only in order to discipline them, and the speculative labour of narrating them otherwise.</p>
+      </article>
+
+      <article class="infl" data-id="glissant" data-x="486" data-y="78" data-w="312" data-rot="-1">
+        <div class="zone"><span class="dot"></span>Poetics</div>
+        <h2 class="name">Édouard Glissant</h2>
+        <p class="anno">Gave me the word <em>opacity</em> — the right of a thing to not be wholly understood, and to be kept anyway.</p>
+      </article>
+
+      <article class="infl big" data-id="sebald" data-x="858" data-y="96" data-w="346" data-rot="0.8">
+        <div class="zone"><span class="dot"></span>Prose</div>
+        <h2 class="name">W. G. Sebald</h2>
+        <p class="took">to look closely is to fall through</p>
+        <p class="anno">The conviction that any object, attended to long enough, opens downward into the past. The patron saint of this practice.</p>
+      </article>
+
+      <article class="infl" data-id="carson" data-x="92" data-y="394" data-w="318" data-rot="1.1">
+        <div class="zone"><span class="dot"></span>Poetry · Classics</div>
+        <h2 class="name">Anne Carson</h2>
+        <p class="anno">An elegy can also be an object. Grief and cataloguing turn out to be the same gesture, performed at different speeds.</p>
+      </article>
+
+      <article class="infl" data-id="pater" data-x="474" data-y="370" data-w="324" data-rot="0">
+        <div class="zone"><span class="dot"></span>Aesthetics</div>
+        <h2 class="name">Walter Pater</h2>
+        <p class="anno">Not the fruit of experience but experience itself. Attention as the only success — read closely over on <em>Annotations</em>.</p>
+      </article>
+
+      <article class="infl" data-id="berger" data-x="868" data-y="402" data-w="318" data-rot="-0.9">
+        <div class="zone"><span class="dot"></span>Criticism</div>
+        <h2 class="name">John Berger</h2>
+        <p class="anno">The way we see is shaped by what we know, or believe. The quiet premise underneath everything kept here.</p>
+      </article>
+
+      <article class="infl" data-id="martin" data-x="120" data-y="690" data-w="300" data-rot="0">
+        <div class="zone"><span class="dot"></span>Painting</div>
+        <h2 class="name">Agnes Martin</h2>
+        <p class="anno">Slowness held until the looking itself becomes the event, and the object is only its occasion.</p>
+      </article>
+
+      <article class="infl" data-id="sontag" data-x="476" data-y="700" data-w="322" data-rot="1">
+        <div class="zone"><span class="dot"></span>Essay</div>
+        <h2 class="name">Susan Sontag</h2>
+        <p class="anno">To collect the world is also to appropriate it — a warning I have chosen to ignore deliberately rather than by accident.</p>
+      </article>
+
+      <article class="infl" data-id="catalogue" data-x="862" data-y="724" data-w="338" data-rot="-1.2">
+        <div class="zone"><span class="dot"></span>Method · not a person</div>
+        <h2 class="name">The Card Catalogue</h2>
+        <p class="anno">A finding aid that has lost its way is still a way of pointing. Form inherited; function quietly mourned.</p>
+      </article>
+
+      <p class="colophon">Influences are kept loose on the table — drag them into whatever order makes the argument you need today.</p>
+    </div>
+  </main>
+</Base>
+
+<style is:global>
+  .stage{ width:100%; display:flex; justify-content:center; padding:0 40px 120px; }
+  .field{ position:relative; width:1280px; max-width:100%; height:1180px; }
+
+  .lede{ position:absolute; left:4px; top:18px; font-family:var(--ui); font-weight:300; font-size:12.5px; letter-spacing:.04em; color:var(--muted); max-width:30ch; line-height:1.55; }
+  .lede .z{ display:flex; align-items:center; gap:7px; font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; margin-bottom:10px; }
+  .lede .z .dot{ width:6px; height:6px; border-radius:50%; background:var(--pink-mid); }
+  .hint{ position:absolute; right:4px; top:22px; font-family:var(--ui); font-weight:300; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); transition:opacity .4s ease; pointer-events:none; }
+  .hint.hidden{ opacity:0; }
+
+  .infl{
+    position:absolute; background:var(--frost); border:0.5px solid var(--border);
+    padding:18px 20px 20px; cursor:grab; touch-action:none; user-select:none;
+    box-shadow:0 1px 0 rgba(17,17,16,0.015);
+    transition:border-color .15s ease, background-color .15s ease, box-shadow .15s ease;
+  }
+  .infl:hover{ border-color:var(--ink); background:var(--frost-hover); }
+  .infl.dragging{ cursor:grabbing; box-shadow:0 14px 38px rgba(17,17,16,0.12); z-index:120; }
+  .infl.tapped{ animation:press .22s ease; }
+  @keyframes press{ 40%{ transform:var(--t-base) scale(.985); } }
+
+  .infl .zone{ display:flex; align-items:center; gap:7px; font-family:var(--ui); font-weight:300; font-size:10px; letter-spacing:.15em; text-transform:uppercase; color:var(--muted); }
+  .infl .zone .dot{ width:6px; height:6px; border-radius:50%; background:var(--pink-mid); }
+  .infl .name{ font-family:var(--serif); font-style:italic; font-weight:400; font-size:34px; line-height:1.02; color:var(--ink); margin:13px 0 0; }
+  .infl .anno{ font-family:var(--ui); font-weight:300; font-size:13.5px; line-height:1.55; color:var(--muted); margin:11px 0 0; max-width:30ch; }
+  .infl .took{ font-family:var(--serif); font-style:italic; font-size:18px; line-height:1.3; color:var(--pink-dark); margin:12px 0 0; max-width:24ch; }
+  .infl.big .name{ font-size:44px; }
+
+  .colophon{ position:absolute; left:4px; bottom:-2px; font-family:var(--ui); font-weight:300; font-size:11.5px; letter-spacing:.03em; color:var(--muted); line-height:1.5; max-width:48ch; }
+
+  @media (max-width:860px){
+    .stage{ padding:0 22px 80px; }
+    .field.stacked{ display:flex; flex-direction:column; gap:18px; width:100%; height:auto !important; }
+    .field.stacked .lede{ position:static; max-width:none; margin-bottom:4px; }
+    .field.stacked .hint{ display:none; }
+    .field.stacked .colophon{ position:static; margin-top:8px; max-width:none; }
+    .field.stacked .infl{ position:static !important; width:auto !important; transform:none !important; cursor:default; box-shadow:0 1px 0 rgba(17,17,16,0.015) !important; }
+    .field.stacked .infl .name{ font-size:30px; }
+  }
+</style>
+
+<script is:inline>
+(function(){
+  var STORE_KEY = 'tqi_influences_layout_v1';
+  var field = document.getElementById('field');
+  var hint  = document.getElementById('hint');
+  var blocks = Array.prototype.slice.call(document.querySelectorAll('.infl'));
+  var mq = window.matchMedia('(max-width:860px)');
+  var hasTouch = window.matchMedia('(hover:none) and (pointer:coarse)').matches;
+  var interactable = null;
+  var hintDismissed = false;
+
+  function loadStore(){ try{ return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; }catch(e){ return {}; } }
+  function saveStore(s){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(s)); }catch(e){} }
+  var store = loadStore();
+
+  function applyTransform(b){
+    var dx = parseFloat(b.dataset.dx) || 0, dy = parseFloat(b.dataset.dy) || 0, rot = parseFloat(b.dataset.rot) || 0;
+    var t = 'translate(' + dx + 'px,' + dy + 'px) rotate(' + rot + 'deg)';
+    b.style.transform = t; b.style.setProperty('--t-base', t);
+  }
+  function applyDesktopLayout(){
+    field.classList.remove('stacked');
+    blocks.forEach(function(b){
+      var id = b.dataset.id;
+      b.style.left = b.dataset.x + 'px'; b.style.top = b.dataset.y + 'px'; b.style.width = b.dataset.w + 'px';
+      var saved = store[id];
+      b.dataset.dx = saved ? saved.dx : 0; b.dataset.dy = saved ? saved.dy : 0;
+      applyTransform(b);
+    });
+  }
+  function clearDesktopLayout(){
+    field.classList.add('stacked');
+    blocks.forEach(function(b){ b.style.left=''; b.style.top=''; b.style.width=''; b.style.transform=''; });
+  }
+  function initDrag(){
+    if(interactable) return;
+    interactable = interact('.infl').draggable({
+      inertia:false,
+      modifiers:[ interact.modifiers.restrictRect({ restriction:'parent', endOnly:false }) ],
+      listeners:{
+        start:function(ev){ ev.target.classList.add('dragging'); },
+        move:function(ev){
+          var b = ev.target;
+          b.dataset.dx = (parseFloat(b.dataset.dx)||0) + ev.dx;
+          b.dataset.dy = (parseFloat(b.dataset.dy)||0) + ev.dy;
+          applyTransform(b);
+          if(!hintDismissed){ hintDismissed = true; hint.classList.add('hidden'); }
+        },
+        end:function(ev){
+          var b = ev.target; b.classList.remove('dragging');
+          store[b.dataset.id] = { dx:parseFloat(b.dataset.dx)||0, dy:parseFloat(b.dataset.dy)||0 };
+          saveStore(store);
+        }
+      }
+    });
+    interactable.on('tap', function(ev){
+      var b = ev.currentTarget; b.classList.remove('tapped'); void b.offsetWidth; b.classList.add('tapped');
+    });
+  }
+  function destroyDrag(){ if(interactable){ interactable.unset(); interactable = null; } }
+
+  function setup(){
+    if(mq.matches || hasTouch){
+      destroyDrag(); clearDesktopLayout();
+      if(hint) hint.style.display = 'none';
+    } else {
+      applyDesktopLayout(); initDrag();
+      if(hint && !hintDismissed) hint.style.display = '';
+    }
+  }
+  setup();
+  if(mq.addEventListener) mq.addEventListener('change', setup);
+  else if(mq.addListener) mq.addListener(setup);
+})();
+</script>

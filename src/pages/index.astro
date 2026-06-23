@@ -1,232 +1,275 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import { getCollection } from "astro:content";
-
-const allEntries = await getCollection("entries");
-const featured = allEntries.find((e) => e.data.featured);
-const recent = allEntries
-  .sort(
-    (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime(),
-  )
-  .filter((e) => !e.data.featured)[0];
-
-const totalEntries = allEntries.length;
-
-const lastUpdated = allEntries.sort(
-  (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime(),
-)[0];
-
-const monthNames = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
-
-function formatDate(d: Date) {
-  return `${monthNames[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
-}
+import Base from "../layouts/Base.astro";
 ---
+<Base title="The Quiet Index">
+  <main class="stage">
+    <div class="table" id="table" data-screen-label="Homepage">
+      <p class="lede">An index of ongoing work — a working document, made public.</p>
+      <p class="hint" id="hint">drag to rearrange</p>
 
-<BaseLayout title="The Quiet Index">
-  <div class="home-grid">
-    <!-- Left: Living Margin -->
-    <div class="living-margin">
-      <div class="margin-scroll">
-        <div class="margin-image img-1"></div>
-        <div class="margin-image img-2"></div>
-        <div class="margin-image img-3"></div>
-        <div class="margin-image img-4"></div>
-        <!-- Duplicates for seamless loop -->
-        <div class="margin-image img-1"></div>
-        <div class="margin-image img-2"></div>
-        <div class="margin-image img-3"></div>
-        <div class="margin-image img-4"></div>
-      </div>
-    </div>
+      <!-- 1 · Philosophy pull-quote -->
+      <article class="block quote" data-id="philosophy" data-x="36" data-y="96" data-w="372" data-rot="0">
+        <div class="zone"><span class="dot blue"></span>Philosophy</div>
+        <p class="q">The index is not a finding aid. It is a record of what was worth marking down — which is not the same as what was important.</p>
+      </article>
 
-    <!-- Center: Manifesto -->
-    <div class="manifesto">
-      <h1>The Quiet Index</h1>
-      <div class="manifesto-body">
-        <p>
-          An archive of deliberate encounters—seminars, curatorial projects, and
-          philosophical fragments assembled without hierarchy. This is not a
-          portfolio. It is a margin where process becomes visible.
-        </p>
-        <p>
-          Each entry documents the conditions of its making: the questions that
-          preceded form, the constraints that shaped inquiry, the pauses that
-          allowed for precision. Here, work is indexed by attention, not
-          achievement.
-        </p>
-        <p>
-          The Index resists categorization. It embraces adjacency. A seminar on
-          material ethics sits beside a curatorial meditation on absence.
-          Philosophy bleeds into practice. The living margin scrolls, endlessly.
-        </p>
-        <p><em>What you make is less interesting than how you think.</em></p>
-      </div>
-      <a href="/archive" class="enter-btn">Enter the Index</a>
-    </div>
+      <!-- 2 · Write-up, long-form -->
+      <article class="block card" data-id="writeup-long" data-x="470" data-y="92" data-w="300" data-rot="-1.1">
+        <div class="zone"><span class="dot blue"></span>Write-ups</div>
+        <h2 class="title">Notes Toward a Theory of the Margin</h2>
+        <p class="dek">On annotation as a way of refusing to finish reading.</p>
+        <p class="meta">long-form · May 2026</p>
+      </article>
 
-    <!-- Right: Context Panel -->
-    <div class="context-panel">
-      {
-        featured && (
-          <div class="context-card">
-            <div class="context-label">Featured</div>
-            <a href={`/${featured.slug}`} class="context-title">
-              {featured.data.title}
-            </a>
-            {featured.data.excerpt && (
-              <p class="context-excerpt">{featured.data.excerpt}</p>
-            )}
-            <div class="context-meta">
-              {featured.data.type} · {formatDate(new Date(featured.data.date))}
-            </div>
+      <!-- 3 · Archive image -->
+      <article class="block arch" data-id="archive-image" data-x="848" data-y="60" data-w="346" data-rot="0">
+        <div class="zone"><span class="dot pink"></span>Archive</div>
+        <div class="ph"><span class="lab">found image<br>cabinet 7 · mourning objects</span></div>
+        <div class="foot">
+          <span class="name">Mourning Objects</span>
+          <span class="pill"><span class="dot"></span>Researching</span>
+        </div>
+      </article>
+
+      <!-- 4 · Influenced By -->
+      <article class="block infl" data-id="influence-hartman" data-x="64" data-y="392" data-w="378" data-rot="1">
+        <div class="zone"><span class="dot pink"></span>Influenced By</div>
+        <h2 class="name">Saidiya Hartman</h2>
+        <p class="anno">on the archive, the speculative, and the afterlife of slavery</p>
+      </article>
+
+      <!-- 5 · Mapping Out fragment -->
+      <article class="block map" data-id="mapping" data-x="498" data-y="412" data-w="324" data-rot="0">
+        <div class="zone"><span class="dot blue"></span>Mapping Out</div>
+        <div class="frame">
+          <svg viewBox="0 0 324 158" preserveAspectRatio="none">
+            <g stroke="#111110" stroke-opacity="0.22" stroke-width="1" fill="none">
+              <line x1="86" y1="58" x2="170" y2="44"></line>
+              <line x1="170" y1="44" x2="246" y2="86"></line>
+              <line x1="86" y1="58" x2="120" y2="116"></line>
+              <line x1="170" y1="44" x2="120" y2="116"></line>
+              <line x1="246" y1="86" x2="260" y2="36"></line>
+            </g>
+            <g fill="#111110">
+              <circle cx="86" cy="58" r="3.5"></circle>
+              <circle cx="170" cy="44" r="4"></circle>
+              <circle cx="246" cy="86" r="3.5"></circle>
+              <circle cx="120" cy="116" r="3"></circle>
+              <circle cx="260" cy="36" r="2.5"></circle>
+            </g>
+          </svg>
+          <span class="nodelab" style="left:86px; top:74px;">Hartman</span>
+          <span class="nodelab" style="left:170px; top:30px;">Glissant</span>
+          <span class="floatq" style="left:225px; top:118px;">opacity</span>
+        </div>
+        <p class="cap">Figure map — fragment</p>
+      </article>
+
+      <!-- 6 · Bookshelf -->
+      <article class="block book" data-id="bookshelf" data-x="902" data-y="346" data-w="196" data-rot="-1.4">
+        <div class="topbar">
+          <div class="zone"><span class="dot pink"></span>Bookshelf · reading</div>
+        </div>
+        <div class="cover">
+          <span class="lab">book cover</span>
+          <div class="cap">
+            <div class="t">The Order of Things</div>
+            <div class="a">Michel Foucault</div>
           </div>
-        )
-      }
+        </div>
+      </article>
 
-      <hr class="context-divider" />
+      <!-- 7 · Write-up, short-form -->
+      <article class="block card" data-id="writeup-short" data-x="58" data-y="712" data-w="300" data-rot="0">
+        <div class="zone"><span class="dot blue"></span>Write-ups</div>
+        <h2 class="title">On Keeping Things</h2>
+        <p class="dek">A short note on the difference between saving and keeping.</p>
+        <p class="meta">short-form · June 2026</p>
+      </article>
 
-      {
-        recent && (
-          <div class="context-card">
-            <div class="context-label">Recent Entry</div>
-            <a href={`/${recent.slug}`} class="context-title">
-              {recent.data.title}
-            </a>
-            <div class="context-meta">
-              {formatDate(new Date(recent.data.date))}
-            </div>
-          </div>
-        )
-      }
+      <!-- 8 · Archive specimen -->
+      <article class="block spec" data-id="archive-specimen" data-x="442" data-y="742" data-w="276" data-rot="1.3">
+        <div class="zone"><span class="dot pink"></span>Archive</div>
+        <div class="chip" style="background:#5C6B86;"></div>
+        <h2 class="name">Specimen: Indigo, Faded</h2>
+        <div class="foot"><span class="pill"><span class="dot"></span>Drafting</span></div>
+      </article>
 
-      <hr class="context-divider" />
-      <div class="context-card">
-        <div class="context-label">Tool</div>
-        <a href="/atlas" class="context-title">Literary Atlas</a>
-        <p class="context-excerpt">
-          A geographic index of reading — books mapped by author origin and
-          narrative setting.
-        </p>
-      </div>
+      <!-- 9 · Links -->
+      <article class="block links" data-id="links" data-x="812" data-y="708" data-w="358" data-rot="0">
+        <div class="zone"><span class="dot none"></span>Links</div>
+        <h2 class="name">Dispatches from the Catalogue</h2>
+        <p class="desc">Substack — irregular notes from the index, sent when there is something worth sending.</p>
+        <p class="more"><u>Are.na</u> · <u>Zotero</u></p>
+      </article>
 
-      <hr class="context-divider" />
-      <div class="context-stats">
-        Last updated: {formatDate(new Date(lastUpdated.data.date))}<br />
-        {totalEntries}
-        {totalEntries === 1 ? "entry" : "entries"} indexed
-      </div>
+      <p class="colophon">The Quiet Index — a working document. June 2026, v1.0.</p>
     </div>
-  </div>
-</BaseLayout>
+  </main>
+</Base>
 
-<style>
-  .home-grid {
-    display: grid;
-    grid-template-columns: 300px minmax(0, 1fr) 320px;
-    min-height: 100vh;
-    padding-top: 80px;
-  }
+<style is:global>
+  .stage{ width:100%; display:flex; justify-content:center; padding:0 40px 120px; }
+  .table{ position:relative; width:1280px; max-width:100%; height:1080px; }
+  .lede{ position:absolute; left:4px; top:16px; font-family:var(--ui); font-weight:300; font-size:12.5px; letter-spacing:.04em; color:var(--muted); max-width:26ch; line-height:1.5; }
+  .hint{ position:absolute; right:4px; top:22px; font-family:var(--ui); font-weight:300; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); transition:opacity .4s ease; pointer-events:none; }
+  .hint.hidden{ opacity:0; }
 
-  .manifesto {
-    padding: 88px 64px 64px;
-    min-width: 0;
-    overflow: hidden;
-  }
+  .block{ position:absolute; background:var(--frost); border:0.5px solid var(--border); padding:18px 20px 20px; cursor:grab; touch-action:none; user-select:none; box-shadow:0 1px 0 rgba(17,17,16,0.015); transition:border-color .15s ease, background-color .15s ease, box-shadow .15s ease; }
+  .block:hover{ border-color:var(--ink); background:var(--frost-hover); }
+  .block.dragging{ cursor:grabbing; box-shadow:0 14px 38px rgba(17,17,16,0.12); z-index:120; }
+  .block.tapped{ animation:press .22s ease; }
+  @keyframes press{ 40%{ transform:var(--t-base) scale(.985); } }
 
-  .manifesto-body {
-    max-width: 560px;
-  }
+  .dot.blue{ background:var(--blue-mid); }
+  .dot.pink{ background:var(--pink-mid); }
+  .dot.none{ background:var(--muted); }
 
-  .enter-btn {
-    display: inline-block;
-    margin-top: 48px;
-    padding: 14px 32px;
-    font-family: var(--sans);
-    font-size: 0.78rem;
-    font-weight: 400;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    text-decoration: none;
-    color: var(--ink);
-    background: transparent;
-    border: 1 px solid;
-    border-radius: 4px;
-    cursor: pointer;
-    transition:
-      background 0.2s,
-      color 0.2s;
-  }
-  .enter-btn:hover {
-    background: var(--ink);
-    color: var(--bg);
-  }
+  .quote .q{ font-family:var(--serif); font-style:italic; font-weight:400; font-size:26px; line-height:1.28; color:var(--ink); margin:14px 0 0; text-wrap:pretty; }
 
-  /* ── Living Margin ── */
-  .living-margin {
-    border-right: 1px solid var(--rule);
-    overflow: hidden;
-    position: relative;
-  }
+  .card .title{ font-family:var(--serif); font-style:italic; font-weight:400; font-size:25px; line-height:1.14; color:var(--ink); margin:12px 0 0; }
+  .card .dek{ font-family:var(--body); font-weight:400; font-size:14px; line-height:1.5; color:var(--ink); opacity:.78; margin:10px 0 0; text-wrap:pretty; }
+  .card .meta{ font-family:var(--ui); font-weight:300; font-size:12px; letter-spacing:.04em; color:var(--muted); margin:14px 0 0; }
 
-  .margin-scroll {
-    display: flex;
-    flex-direction: column;
-    animation: scrollUp 28s linear infinite;
-  }
-  .margin-scroll:hover {
-    animation-play-state: paused;
-  }
+  .arch .ph{ height:172px; margin-top:12px; }
+  .arch .foot{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-top:13px; }
+  .arch .name{ font-family:var(--serif); font-style:italic; font-size:21px; color:var(--ink); line-height:1.1; }
+  .pill{ font-family:var(--ui); font-weight:300; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); border:0.5px solid var(--border); border-radius:2px; padding:3px 8px; display:inline-flex; align-items:center; gap:6px; white-space:nowrap; }
+  .pill .dot{ width:5px; height:5px; border-radius:50%; background:var(--pink-mid); }
 
-  @keyframes scrollUp {
-    from {
-      transform: translateY(0);
-    }
-    to {
-      transform: translateY(-50%);
-    }
-  }
+  .infl .name{ font-family:var(--serif); font-style:italic; font-weight:400; font-size:36px; line-height:1.02; color:var(--ink); margin:14px 0 0; }
+  .infl .anno{ font-family:var(--ui); font-weight:300; font-size:13.5px; line-height:1.5; color:var(--muted); margin:11px 0 0; max-width:30ch; }
 
-  .margin-image {
-    width: 100%;
-    aspect-ratio: 4/3;
-    border-bottom: 1px solid var(--rule);
-    background: var(--bg-warm);
-  }
+  .map .frame{ position:relative; height:158px; margin-top:12px; border:0.5px solid var(--border); background:#FCFCFB; overflow:hidden; }
+  .map .frame svg{ position:absolute; inset:0; width:100%; height:100%; }
+  .map .nodelab{ position:absolute; font-family:var(--ui); font-weight:300; font-size:10px; letter-spacing:.04em; color:var(--ink); transform:translate(-50%,-50%); background:rgba(250,250,250,.7); padding:1px 4px; white-space:nowrap; }
+  .map .floatq{ position:absolute; font-family:var(--serif); font-style:italic; font-size:13px; color:var(--blue-dark); transform:translate(-50%,-50%); white-space:nowrap; }
+  .map .cap{ font-family:var(--ui); font-weight:300; font-size:12px; color:var(--muted); margin-top:11px; }
 
-  /* SVG-style placeholder patterns for each image slot */
-  /* .img-1 { background: var(--bg-warm) url("data:image/svg+xml,%3Csvg xmlns */
-  .img-1 {
-    background: url("/images/margin-1.svg") center/cover;
-  }
-  .img-2 {
-    background: url("/images/margin-2.svg") center/cover;
-  }
-  .img-3 {
-    background: url("/images/margin-3.svg") center/cover;
-  }
-  .img-4 {
-    background: url("/images/margin-4.svg") center/cover;
-  }
-  .context-panel {
-    border-left: 1px solid var(--rule);
-    padding: 88px 40px 64px;
-    display: flex;
-    flex-direction: column;
-    gap: 40px;
-    min-width: 0;
+  .book{ padding:0; overflow:hidden; }
+  .book .topbar{ padding:14px 16px 10px; }
+  .book .cover{ position:relative; height:300px; margin:0; border-top:0.5px solid var(--border); background-image:repeating-linear-gradient(45deg,#EDEDEA 0 9px,#F5F5F2 9px 18px); }
+  .book .cover .lab{ position:absolute; left:12px; bottom:12px; font-family:ui-monospace,monospace; font-size:10px; color:var(--muted); }
+  .book .cap{ position:absolute; left:0; right:0; bottom:0; padding:12px 14px; background:var(--frost); border-top:0.5px solid var(--border); opacity:0; transition:opacity .15s ease; }
+  .book .cap .t{ font-family:var(--serif); font-style:italic; font-size:18px; color:var(--ink); line-height:1.1; }
+  .book .cap .a{ font-family:var(--ui); font-weight:300; font-size:12px; color:var(--muted); margin-top:4px; }
+  .book:hover .cap{ opacity:1; }
+
+  .spec .chip{ height:96px; margin-top:12px; border:0.5px solid var(--border); }
+  .spec .name{ font-family:var(--serif); font-style:italic; font-size:21px; color:var(--ink); margin-top:13px; line-height:1.12; }
+  .spec .foot{ margin-top:11px; }
+
+  .links .name{ font-family:var(--serif); font-style:italic; font-size:20px; color:var(--ink); margin:13px 0 0; line-height:1.3; }
+  .links .desc{ font-family:var(--ui); font-weight:300; font-size:13px; color:var(--muted); margin:13px 0 0; line-height:1.5; }
+  .links .more{ font-family:var(--ui); font-weight:300; font-size:12px; color:var(--muted); margin-top:14px; letter-spacing:.02em; }
+  .links .more u{ text-decoration-color:var(--border); text-underline-offset:3px; }
+
+  .colophon{ position:absolute; left:4px; bottom:-4px; font-family:var(--ui); font-weight:300; font-size:11.5px; letter-spacing:.03em; color:var(--muted); line-height:1.5; max-width:46ch; }
+
+  @media (max-width:820px){
+    .stage{ padding:0 22px 80px; }
+    .table.stacked{ display:flex; flex-direction:column; gap:18px; width:100%; height:auto !important; }
+    .table.stacked .lede{ position:static; max-width:none; margin-bottom:4px; }
+    .table.stacked .hint{ display:none; }
+    .table.stacked .colophon{ position:static; margin-top:8px; max-width:none; }
+    .table.stacked .block{ position:static !important; width:auto !important; transform:none !important; cursor:default; box-shadow:0 1px 0 rgba(17,17,16,0.015) !important; }
+    .table.stacked .infl .name{ font-size:30px; }
   }
 </style>
+
+<script is:inline>
+(function(){
+  var STORE_KEY = 'tqi_home_layout_v1';
+  var table = document.getElementById('table');
+  var hint  = document.getElementById('hint');
+  var blocks = Array.prototype.slice.call(document.querySelectorAll('.block'));
+  var mq = window.matchMedia('(max-width:820px)');
+  var hasTouch = window.matchMedia('(hover:none) and (pointer:coarse)').matches;
+  var interactable = null;
+  var hintDismissed = false;
+
+  function loadStore(){ try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch(e){ return {}; } }
+  function saveStore(s){ try { localStorage.setItem(STORE_KEY, JSON.stringify(s)); } catch(e){} }
+  var store = loadStore();
+
+  function applyTransform(b){
+    var dx = parseFloat(b.dataset.dx) || 0;
+    var dy = parseFloat(b.dataset.dy) || 0;
+    var rot = parseFloat(b.dataset.rot) || 0;
+    var t = 'translate(' + dx + 'px,' + dy + 'px) rotate(' + rot + 'deg)';
+    b.style.transform = t;
+    b.style.setProperty('--t-base', t);
+  }
+
+  function applyDesktopLayout(){
+    table.classList.remove('stacked');
+    blocks.forEach(function(b){
+      var id = b.dataset.id;
+      b.style.left  = b.dataset.x + 'px';
+      b.style.top   = b.dataset.y + 'px';
+      b.style.width = b.dataset.w + 'px';
+      var saved = store[id];
+      b.dataset.dx = saved ? saved.dx : 0;
+      b.dataset.dy = saved ? saved.dy : 0;
+      applyTransform(b);
+    });
+  }
+
+  function clearDesktopLayout(){
+    table.classList.add('stacked');
+    blocks.forEach(function(b){
+      b.style.left = ''; b.style.top = ''; b.style.width = '';
+      b.style.transform = '';
+    });
+  }
+
+  function initDrag(){
+    if (interactable) return;
+    interactable = interact('.block').draggable({
+      inertia: false,
+      modifiers:[ interact.modifiers.restrictRect({ restriction:'parent', endOnly:false }) ],
+      listeners:{
+        start:function(ev){ ev.target.classList.add('dragging'); },
+        move:function(ev){
+          var b = ev.target;
+          var dx = (parseFloat(b.dataset.dx) || 0) + ev.dx;
+          var dy = (parseFloat(b.dataset.dy) || 0) + ev.dy;
+          b.dataset.dx = dx; b.dataset.dy = dy;
+          applyTransform(b);
+          if (!hintDismissed){ hintDismissed = true; hint.classList.add('hidden'); }
+        },
+        end:function(ev){
+          var b = ev.target;
+          b.classList.remove('dragging');
+          store[b.dataset.id] = { dx: parseFloat(b.dataset.dx)||0, dy: parseFloat(b.dataset.dy)||0 };
+          saveStore(store);
+        }
+      }
+    });
+    interactable.on('tap', function(ev){
+      var b = ev.currentTarget;
+      b.classList.remove('tapped'); void b.offsetWidth; b.classList.add('tapped');
+    });
+  }
+
+  function destroyDrag(){
+    if (interactable){ interactable.unset(); interactable = null; }
+  }
+
+  function setup(){
+    if (mq.matches || hasTouch){
+      destroyDrag();
+      clearDesktopLayout();
+      if (hint) hint.style.display = 'none';
+    } else {
+      applyDesktopLayout();
+      initDrag();
+      if (hint && !hintDismissed) hint.style.display = '';
+    }
+  }
+
+  setup();
+  if (mq.addEventListener) mq.addEventListener('change', setup);
+  else if (mq.addListener) mq.addListener(setup);
+})();
+</script>

@@ -1,0 +1,221 @@
+---
+import Base from "../layouts/Base.astro";
+---
+<Base title="Bookshelf — The Quiet Index" bodyClass="bookshelf">
+  <header class="bs-head">
+    <div class="zone"><span class="dot bs-dot"></span>Bookshelf · Reading</div>
+    <h1>The Bookshelf</h1>
+    <p>What is open on the desk, what was lately closed, what is returned to, and what is waited for. A shelf is a reading in progress — the order is an argument, and it keeps changing.</p>
+  </header>
+
+  <main class="shelves" id="shelves" data-screen-label="Bookshelf">
+
+    <section class="shelf">
+      <div class="shelf-head"><span class="sd reading"></span><span class="st">Currently Reading</span><span class="sc" data-count></span></div>
+      <div class="row">
+        <article class="book" data-reading style="--w:138px;--h:208px;" data-title="Wayward Lives, Beautiful Experiments" data-author="Saidiya Hartman" data-year="2019" data-status="Currently Reading" data-shelf="Open on the desk" data-note="Read slowly, because the method is the argument: to narrate the lives the archive recorded only in order to discipline them. I keep returning to how she treats a caption as a wound, and a footnote as a place where another life might have been allowed to happen.">
+          <div class="cover"><span class="ribbon"></span><div class="plate"><div class="bt">Wayward Lives, Beautiful Experiments</div><div class="ba">Saidiya Hartman</div></div></div>
+          <div class="tag">on the desk</div>
+        </article>
+        <article class="book" data-reading style="--w:120px;--h:182px;" data-title="Poetics of Relation" data-author="Édouard Glissant" data-year="1990" data-status="Currently Reading" data-shelf="Open on the desk" data-note="The book that gave me the word opacity — the right to not be wholly understood. I read a few pages and then have to stop, because each one rearranges what I thought the previous one had settled.">
+          <div class="cover"><span class="ribbon"></span><div class="plate"><div class="bt">Poetics of Relation</div><div class="ba">Édouard Glissant</div></div></div>
+          <div class="tag">on the desk</div>
+        </article>
+        <article class="book" data-reading style="--w:108px;--h:230px;" data-title="Nox" data-author="Anne Carson" data-year="2010" data-status="Currently Reading" data-shelf="Open on the desk" data-note="An elegy that is also an object — a single long page folded into a box, a translation that refuses to finish translating. It taught me that grief and cataloguing are the same gesture performed at different speeds.">
+          <div class="cover"><span class="ribbon"></span><div class="plate"><div class="bt">Nox</div><div class="ba">Anne Carson</div></div></div>
+          <div class="tag">on the desk</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="shelf">
+      <div class="shelf-head"><span class="sd read"></span><span class="st">Recently Finished</span><span class="sc" data-count></span></div>
+      <div class="row">
+        <article class="book" style="--w:128px;--h:194px;" data-title="Camera Lucida" data-author="Roland Barthes" data-year="1980" data-status="Finished" data-shelf="Recently closed" data-note="The book on photography that is really a book on grief, organized around a photograph he describes but will not show us. The withholding is the whole argument. I think about it every time I place a striped placeholder where an image should be.">
+          <div class="cover"><div class="plate"><div class="bt">Camera Lucida</div><div class="ba">Roland Barthes</div></div></div>
+          <div class="tag">finished · 2026</div>
+        </article>
+        <article class="book" style="--w:134px;--h:178px;" data-title="Ways of Seeing" data-author="John Berger" data-year="1972" data-status="Finished" data-shelf="Recently closed" data-note="Short, and it rewires you. The claim that the way we see is shaped by what we know, or believe, is the quiet premise under everything I try to do here.">
+          <div class="cover"><div class="plate"><div class="bt">Ways of Seeing</div><div class="ba">John Berger</div></div></div>
+          <div class="tag">finished · 2026</div>
+        </article>
+        <article class="book" style="--w:118px;--h:200px;" data-title="On Photography" data-author="Susan Sontag" data-year="1977" data-status="Finished" data-shelf="Recently closed" data-note="To collect photographs is to collect the world, she says, and to photograph is to appropriate the thing photographed. I keep this near the Archive as a warning I have decided to ignore deliberately rather than accidentally.">
+          <div class="cover"><div class="plate"><div class="bt">On Photography</div><div class="ba">Susan Sontag</div></div></div>
+          <div class="tag">finished · 2025</div>
+        </article>
+        <article class="book" style="--w:124px;--h:186px;" data-title="The Argonauts" data-author="Maggie Nelson" data-year="2015" data-status="Finished" data-shelf="Recently closed" data-note="A book that thinks in the margin, citing its sources in the margin in another voice, so the page is two people reading at once. The form is the argument about how thought is never solitary.">
+          <div class="cover"><div class="plate"><div class="bt">The Argonauts</div><div class="ba">Maggie Nelson</div></div></div>
+          <div class="tag">finished · 2025</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="shelf">
+      <div class="shelf-head"><span class="sd returned"></span><span class="st">Returned To</span><span class="sc" data-count></span></div>
+      <div class="row">
+        <article class="book" style="--w:122px;--h:214px;" data-title="The Rings of Saturn" data-author="W. G. Sebald" data-year="1995" data-status="Re-reading" data-shelf="Read more than once" data-note="A walk that becomes a history of everything decaying along the route. Sebald is the patron saint of this whole project — the conviction that to look closely at any object is to fall through it into the past.">
+          <div class="cover"><div class="plate"><div class="bt">The Rings of Saturn</div><div class="ba">W. G. Sebald</div></div></div>
+          <div class="tag">re-read · 3rd time</div>
+        </article>
+        <article class="book" style="--w:104px;--h:170px;" data-title="Bluets" data-author="Maggie Nelson" data-year="2009" data-status="Re-reading" data-shelf="Read more than once" data-note="Two hundred and forty numbered propositions about the color blue, which is to say about loving something that cannot love you back. The numbered fragments are a form I have stolen more than once.">
+          <div class="cover"><div class="plate"><div class="bt">Bluets</div><div class="ba">Maggie Nelson</div></div></div>
+          <div class="tag">re-read · 4th time</div>
+        </article>
+        <article class="book" style="--w:130px;--h:198px;" data-title="The Years" data-author="Annie Ernaux" data-year="2008" data-status="Re-reading" data-shelf="Read more than once" data-note="A memoir written without an I — a life told as the weather of a whole era passing through one body. I return to it whenever I forget that the personal and the catalogued are not opposites.">
+          <div class="cover"><div class="plate"><div class="bt">The Years</div><div class="ba">Annie Ernaux</div></div></div>
+          <div class="tag">re-read · 2nd time</div>
+        </article>
+        <article class="book" style="--w:114px;--h:184px;" data-title="Dictee" data-author="Theresa Hak Kyung Cha" data-year="1982" data-status="Re-reading" data-shelf="Read more than once" data-note="A book made of documents, photographs, languages that refuse to resolve into one. It is the closest thing I know to what an archive would write if an archive could write about itself.">
+          <div class="cover"><div class="plate"><div class="bt">Dictee</div><div class="ba">Theresa Hak Kyung Cha</div></div></div>
+          <div class="tag">re-read · 2nd time</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="shelf">
+      <div class="shelf-head"><span class="sd tbr"></span><span class="st">To Be Read</span><span class="sc" data-count></span></div>
+      <div class="row">
+        <article class="book" style="--w:120px;--h:188px;" data-title="Dust" data-author="Carolyn Steedman" data-year="2001" data-status="To Be Read" data-shelf="Waiting" data-note="On the archive and its actual dust — the historian's fever, the literal illness of breathing old paper. Bought on the strength of its title alone, which is usually how the best ones arrive.">
+          <div class="cover"><div class="plate"><div class="bt">Dust</div><div class="ba">Carolyn Steedman</div></div></div>
+          <div class="tag">unread</div>
+        </article>
+        <article class="book" style="--w:108px;--h:204px;" data-title="Archive Fever" data-author="Jacques Derrida" data-year="1995" data-status="To Be Read" data-shelf="Waiting" data-note="I have been circling this one for a year, half-afraid it will name precisely what I am doing and thereby spoil it. Kept face-out as a reminder and a small dare.">
+          <div class="cover"><div class="plate"><div class="bt">Archive Fever</div><div class="ba">Jacques Derrida</div></div></div>
+          <div class="tag">unread</div>
+        </article>
+        <article class="book" style="--w:132px;--h:176px;" data-title="Ordinary Affects" data-author="Kathleen Stewart" data-year="2007" data-status="To Be Read" data-shelf="Waiting" data-note="A book about the small intensities of everyday life, written in fragments and in the third person. Recommended by someone whose shelf I trust more than my own.">
+          <div class="cover"><div class="plate"><div class="bt">Ordinary Affects</div><div class="ba">Kathleen Stewart</div></div></div>
+          <div class="tag">unread</div>
+        </article>
+        <article class="book" style="--w:116px;--h:192px;" data-title="The Undercommons" data-author="Harney &amp; Moten" data-year="2013" data-status="To Be Read" data-shelf="Waiting" data-note="On fugitive study, on thinking together outside the institution that would credential it. The kind of book I want to read slowly, with other people, which is why it is still waiting.">
+          <div class="cover"><div class="plate"><div class="bt">The Undercommons</div><div class="ba">Harney &amp; Moten</div></div></div>
+          <div class="tag">unread</div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="scrim" id="scrim" role="dialog" aria-modal="true">
+    <div class="modal" id="modal">
+      <button class="m-close" id="mClose" aria-label="Close">×</button>
+      <div class="m-cover" id="mCover"><div class="plate"><div class="bt" id="mCoverT"></div><div class="ba" id="mCoverA"></div></div></div>
+      <div class="m-body">
+        <div class="m-zone">Bookshelf · Reading</div>
+        <h2 class="m-name" id="mName"></h2>
+        <div class="m-author" id="mAuthor"></div>
+        <p class="m-note" id="mNote"></p>
+        <div class="m-facts">
+          <dl>
+            <dt>Status</dt><dd id="fStatus"></dd>
+            <dt>Shelf</dt><dd id="fShelf"></dd>
+            <dt>First published</dt><dd id="fYear"></dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<style is:global>
+  .bs-head{ padding:34px 40px 8px; }
+  .bs-head .zone .bs-dot{ background:var(--pink-mid); }
+  .bs-head h1{ font-family:var(--serif); font-style:italic; font-weight:400; font-size:46px; line-height:1; color:var(--ink); margin:10px 0 0; }
+  .bs-head p{ font-family:var(--body); font-size:15px; line-height:1.55; color:var(--ink); opacity:.74; margin:12px 0 0; max-width:56ch; text-wrap:pretty; }
+
+  .shelves{ padding:18px 40px 120px; }
+  .shelf{ margin-top:42px; }
+  .shelf-head{ display:flex; align-items:baseline; gap:12px; margin:0 0 20px; }
+  .shelf-head .st{ font-family:var(--ui); font-weight:400; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink); }
+  .shelf-head .sc{ font-family:var(--ui); font-weight:300; font-size:12px; color:var(--muted); }
+  .shelf-head .sd{ width:7px; height:7px; border-radius:50%; }
+  .sd.reading{ background:var(--pink-mid); } .sd.read{ background:var(--ink); }
+  .sd.returned{ background:var(--blue-mid); } .sd.tbr{ background:var(--muted); }
+
+  .row{ display:flex; flex-wrap:wrap; align-items:flex-end; gap:30px; padding-bottom:14px; border-bottom:1px solid var(--border); }
+
+  .book{ width:var(--w,128px); cursor:pointer; }
+  .cover{ position:relative; width:100%; height:var(--h,196px); background-color:var(--pink-light); background-image:repeating-linear-gradient(45deg,rgba(200,144,152,.22) 0 9px,transparent 9px 18px); border:0.5px solid var(--border); box-shadow:0 1px 0 rgba(17,17,16,.04), 2px 3px 0 -1px rgba(17,17,16,.05); display:flex; align-items:flex-end; }
+  .book:hover .cover{ transform:translateY(-7px); box-shadow:0 12px 26px rgba(17,17,16,.14); }
+  .cover .plate{ width:100%; background:var(--frost); border-top:0.5px solid var(--border); padding:9px 10px 10px; }
+  .cover .bt{ font-family:var(--serif); font-style:italic; font-size:15px; line-height:1.12; color:var(--ink); }
+  .cover .ba{ font-family:var(--ui); font-weight:300; font-size:10.5px; letter-spacing:.03em; color:var(--muted); margin-top:4px; }
+  .cover .ribbon{ position:absolute; top:-1px; right:14px; width:11px; height:34px; background:var(--pink-mid); box-shadow:inset 0 0 0 0.5px rgba(144,96,112,.35); }
+  .cover .ribbon::after{ content:""; position:absolute; left:0; bottom:-6px; border-left:5.5px solid var(--pink-mid); border-right:5.5px solid var(--pink-mid); border-bottom:6px solid transparent; }
+  .book .tag{ font-family:var(--ui); font-weight:300; font-size:10.5px; letter-spacing:.02em; color:var(--muted); margin-top:9px; opacity:0; height:0; overflow:hidden; }
+  .book:hover .tag{ opacity:1; height:auto; }
+
+  .scrim{ position:fixed; inset:0; z-index:400; display:none; align-items:center; justify-content:center; padding:40px; background:rgba(240,221,224,.42); backdrop-filter:blur(7px); -webkit-backdrop-filter:blur(7px); }
+  .scrim.open{ display:flex; }
+  .modal{ width:720px; max-width:100%; max-height:86vh; overflow:auto; background:var(--frost); border:0.5px solid var(--border); box-shadow:0 30px 80px rgba(17,17,16,.2); display:grid; grid-template-columns:260px 1fr; position:relative; }
+  .modal .m-cover{ position:relative; background-color:var(--pink-light); background-image:repeating-linear-gradient(45deg,rgba(200,144,152,.22) 0 10px,transparent 10px 20px); border-right:0.5px solid var(--border); min-height:380px; display:flex; align-items:flex-end; }
+  .modal .m-cover .plate{ width:100%; background:var(--frost); border-top:0.5px solid var(--border); padding:14px 16px 16px; }
+  .modal .m-cover .bt{ font-family:var(--serif); font-style:italic; font-size:21px; line-height:1.1; color:var(--ink); }
+  .modal .m-cover .ba{ font-family:var(--ui); font-weight:300; font-size:12px; color:var(--muted); margin-top:6px; }
+  .modal .m-body{ padding:26px 28px 30px; }
+  .modal .m-zone{ font-family:var(--ui); font-weight:300; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+  .modal .m-name{ font-family:var(--serif); font-style:italic; font-size:30px; line-height:1.08; color:var(--ink); margin:9px 0 0; }
+  .modal .m-author{ font-family:var(--ui); font-weight:300; font-size:14px; color:var(--muted); margin:8px 0 0; }
+  .modal .m-note{ font-family:var(--body); font-size:14.5px; line-height:1.62; color:var(--ink); opacity:.84; margin:18px 0 0; text-wrap:pretty; }
+  .modal .m-facts{ margin:22px 0 0; border-top:0.5px solid var(--border); }
+  .modal .m-facts dl{ display:grid; grid-template-columns:auto 1fr; margin:0; }
+  .modal .m-facts dt{ font-family:var(--ui); font-weight:300; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); padding:11px 18px 11px 0; border-bottom:0.5px solid var(--border); }
+  .modal .m-facts dd{ font-family:var(--ui); font-weight:400; font-size:13px; color:var(--ink); margin:0; padding:11px 0; border-bottom:0.5px solid var(--border); display:flex; align-items:center; gap:7px; }
+  .modal .m-close{ position:absolute; top:14px; right:16px; font-family:var(--ui); font-weight:300; font-size:22px; line-height:1; color:var(--ink); background:transparent; border:none; cursor:pointer; z-index:2; }
+  .modal .m-close:hover{ color:var(--pink-dark); }
+  .statusdot{ width:7px; height:7px; border-radius:50%; display:inline-block; }
+
+  @media (max-width:860px){ .bs-head, .shelves{ padding-left:22px; padding-right:22px; } .row{ gap:22px; } }
+  @media (max-width:640px){ .modal{ grid-template-columns:1fr; } .modal .m-cover{ min-height:220px; border-right:none; border-bottom:0.5px solid var(--border); } }
+</style>
+
+<script is:inline>
+(function(){
+  document.querySelectorAll('.shelf').forEach(function(sh){
+    var n = sh.querySelectorAll('.book').length;
+    var c = sh.querySelector('[data-count]');
+    if(c) c.textContent = n + (n===1?' volume':' volumes');
+  });
+
+  var books = Array.prototype.slice.call(document.querySelectorAll('.book'));
+  var scrim = document.getElementById('scrim');
+  var mClose = document.getElementById('mClose');
+  var statusColor = { 'Currently Reading':'#C89098', 'Re-reading':'#8AB0C8', 'Finished':'#111110', 'To Be Read':'#999894' };
+
+  var f = {
+    cover: document.getElementById('mCover'),
+    coverT: document.getElementById('mCoverT'),
+    coverA: document.getElementById('mCoverA'),
+    name: document.getElementById('mName'),
+    author: document.getElementById('mAuthor'),
+    note: document.getElementById('mNote'),
+    fStatus: document.getElementById('fStatus'),
+    fShelf: document.getElementById('fShelf'),
+    fYear: document.getElementById('fYear')
+  };
+
+  function openBook(b){
+    var d = b.dataset;
+    f.coverT.textContent = d.title;
+    f.coverA.textContent = d.author;
+    f.name.textContent = d.title;
+    f.author.textContent = d.author;
+    f.note.textContent = d.note;
+    var col = statusColor[d.status] || '#999894';
+    f.fStatus.innerHTML = '<span class="statusdot" style="background:' + col + '"></span>' + d.status;
+    f.fShelf.textContent = d.shelf;
+    f.fYear.textContent = d.year;
+    var srcCover = b.querySelector('.cover');
+    f.cover.style.backgroundImage = getComputedStyle(srcCover).backgroundImage;
+    f.cover.style.backgroundColor = getComputedStyle(srcCover).backgroundColor;
+    scrim.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeBook(){ scrim.classList.remove('open'); document.body.style.overflow = ''; }
+
+  books.forEach(function(b){ b.addEventListener('click', function(){ openBook(b); }); });
+  mClose.addEventListener('click', closeBook);
+  scrim.addEventListener('click', function(e){ if(e.target===scrim) closeBook(); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeBook(); });
+})();
+</script>

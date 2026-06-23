@@ -1,0 +1,46 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  bodyClass?: string;
+  showNav?: boolean;
+}
+const { title = "The Quiet Index", bodyClass = "", showNav = true } = Astro.props;
+const path = Astro.url.pathname;
+
+function isCurrent(href: string) {
+  if (href === "/") return path === "/";
+  return path === href || path.startsWith(href + "/");
+}
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Lora:ital,wght@0,400;1,400&family=Hanken+Grotesk:wght@300;400&display=swap" rel="stylesheet" />
+  <Fragment set:html={`<script src="https://cdn.jsdelivr.net/npm/interactjs@1.10.27/dist/interact.min.js"></script>`} />
+</head>
+<body class={bodyClass || undefined}>
+  {showNav && (
+    <nav class="nav">
+      <a class="logo" href="/">The Quiet Index</a>
+      <div class="menu">
+        <a href="/philosophy" class:list={[{ current: isCurrent("/philosophy") }]}>Philosophy</a>
+        <a href="/write-ups" class:list={[{ current: isCurrent("/write-ups") }]}>Write-ups</a>
+        <a href="/annotations" class:list={[{ current: isCurrent("/annotations") }]}>Annotations</a>
+        <a href="/mapping-out" class:list={[{ current: isCurrent("/mapping-out") }]}>Mapping Out</a>
+        <a href="/archive" class:list={[{ current: isCurrent("/archive") }]}>Archive</a>
+        <a href="/bookshelf" class:list={[{ current: isCurrent("/bookshelf") }]}>Bookshelf</a>
+        <a href="/influenced-by" class:list={[{ current: isCurrent("/influenced-by") }]}>Influenced By</a>
+        <a href="/links" class:list={[{ current: isCurrent("/links"), muted: true }]}>Links</a>
+      </div>
+    </nav>
+  )}
+  <slot />
+</body>
+</html>
